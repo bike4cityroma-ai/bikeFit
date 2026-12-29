@@ -12,9 +12,13 @@ Home e dashboard in italiano, moduli responsive e profili indipendenti. Database
 - Profili d’uso urbana, cicloturismo, trekking, gravel, corsa, MTB ed e-bike.
 - Nessun invio esterno. Manifest e icone predispongono la PWA.
 
+## Fase 2
+
+Acquisizione guidata dalla scheda della bici per le tre viste statiche. Photos.tsx usa URL locali temporanei e revoca i riferimenti alla sostituzione, rimozione e uscita. Orientamento da metadati tramite browser e rotazione manuale della sola anteprima. Nessuna modifica allo schema IndexedDB. Nessun caricamento, archivio fotografico o analisi automatica.
+
 ## Vincoli delle fasi future
 
-Foto laterali, anteriori e posteriori guidate. Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico. Elaborazione locale MediaPipe e sovrapposizione correggibile di spalle, gomiti, polsi, anche, ginocchia, caviglie, talloni e avampiedi.
+Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico. Elaborazione locale MediaPipe e sovrapposizione correggibile di spalle, gomiti, polsi, anche, ginocchia, caviglie, talloni e avampiedi.
 
 Documentare e testare angoli di anca, caviglia e busto sull’orizzontale, distinguendo gli angoli interni dalla flessione di ginocchio e gomito. Valutare oscillazione apparente del bacino, allineamento apparente delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
 

@@ -1,3 +1,4 @@
+import {Photos} from './Photos'
 import {useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Bike as Logo} from 'lucide-react'
@@ -9,10 +10,11 @@ import {bikeName,riderName,type Rider,type Bike,type Sheet} from './model'
 import '@fontsource-variable/manrope'
 import './style.css'
 
-type Page='home'|'dash'|'new'|'edit'|'bike'
+type Page='photos'|'home'|'dash'|'new'|'edit'|'bike'
 const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
 
 function App(){
+ const [hasPhotos,markPhotos]=useState(false)
  const [page,setPage]=useState<Page>('home')
  const [rows,setRows]=useState<Rider[]>([])
  const [selected,choose]=useState('')
@@ -27,6 +29,8 @@ function App(){
  },[])
 
  function go(next:Page,item?:Bike){
+  if(hasPhotos && !confirm('Uscire e rimuovere le foto dalla memoria dell’app?')) return
+  markPhotos(false)
   setBike(item)
   setPage(next)
   window.scrollTo(0,0)
@@ -68,6 +72,7 @@ function App(){
  {page==='home'?(!busy&&<Home existing={!!current} start={()=>go(current?'dash':'new')}/>)
  :page==='dash'?<fieldset disabled={busy}><Dashboard riders={rows} current={current} choose={choose} edit={go} remove={remove}
  clear={()=>{if(confirm('Cancellare definitivamente tutti i ciclisti e tutte le bici in questo browser?')) write(profiles((store,refresh)=>{store.clear();refresh()}),'')}}/></fieldset>
+ :page==='photos'&&bike?<Photos rider={current} bike={bike} mark={markPhotos} close={()=>go('dash')}/>
  :<SheetForm bike={page==='bike'} initial={page==='edit'?current.data:bike?.data} commit={commit} cancel={()=>go('dash')} busy={busy}/>}
  </main>
  <footer>APS BIKE4CiTY ETS · InControPedale

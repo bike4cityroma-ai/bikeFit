@@ -24,3 +24,13 @@ Dopo la build eseguire `npm test`. Richiede Python 3 con Playwright e Chromium. 
 In src, main.tsx coordina la navigazione, Home e Dashboard presentano le pagine, SheetForm genera i campi definiti in model.ts e storage.ts gestisce IndexedDB. In public sono presenti manifest e icone. Non sono inclusi service worker, supporto offline garantito o procedure di deploy.
 
 Consultare PROJECT_SPEC.md, ROADMAP.md e AGENTS.md prima di estendere il progetto.
+
+## Fase 2 · Foto statiche
+
+Dalla dashboard selezionare il ciclista e premere **Foto statiche** sulla bici desiderata. Seguire la guida per le viste laterale, anteriore e posteriore. **Scatta foto** richiede la fotocamera posteriore sui dispositivi compatibili. Il browser può invece aprire il selettore file. **Scegli foto** permette di importare JPEG, PNG e WebP.
+
+Controllare visivamente ogni anteprima, ruotarla a passi di 90° o ripetere lo scatto. La spunta indica solo la presenza della foto. Non viene verificata la qualità e non vengono calcolati angoli.
+
+Le anteprime e le rotazioni sono temporanee. La navigazione interna chiede conferma prima di rimuoverle. Ricaricamento e chiusura della pagina possono cancellarle senza preavviso. La rimozione non modifica gli originali, che il dispositivo potrebbe conservare in galleria. Le schede IndexedDB restano indipendenti.
+
+Il test browser usa icone sintetiche per entrambi gli ingressi, controlla le tre viste, la rotazione, la sostituzione anche con file illeggibile e la rimozione. Il comportamento della fotocamera fisica dipende dal dispositivo e richiede una prova reale.

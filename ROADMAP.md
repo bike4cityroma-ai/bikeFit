@@ -3,7 +3,7 @@
 Ogni fase richiede autorizzazione esplicita. Le funzionalità future in dashboard sono solo informative.
 
 1. Base locale. Home, dashboard, profili, biciclette multiple, IndexedDB, manifest e icone. Verificare persistenza, isolamento, cancellazione e layout.
-2. Acquisizione statica guidata. Verificare anteprima, orientamento e cancellazione locale delle tre viste.
+2. Acquisizione statica guidata implementata. Anteprima, rotazione e rimozione locale delle tre viste. Da provare la fotocamera su dispositivi fisici.
 3. Geometria 2D. Fissare convenzioni e testare angoli noti e casi degeneri.
 4. MediaPipe locale. Verificare punti, segmenti, correzioni manuali e qualità delle foto.
 5. Analisi statica e regole documentate per profilo. Verificare limiti, richieste di ripetizione e regolazioni progressive.

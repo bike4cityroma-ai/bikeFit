@@ -4,7 +4,7 @@ type Props={
  riders:Rider[]
  current?:Rider
  choose:(id:string)=>void
- edit:(page:'new'|'edit'|'bike',bike?:Bike)=>void
+ edit:(page:'new'|'edit'|'bike'|'photos',bike?:Bike)=>void
  remove:(bike?:Bike)=>void
  clear:()=>void
 }
@@ -27,7 +27,7 @@ export function Dashboard({riders,current,choose,edit,remove,clear}:Props){
  <div className="actions"><h2>Biciclette ({current.bikes.length})</h2><button onClick={()=>edit('bike')}><Plus/>Aggiungi bici</button></div>
  {!current.bikes.length && <p>Registra la prima bicicletta di questo ciclista.</p>}
  <div className="cards">{current.bikes.map(b=><section key={b.id}><Cycle/><h2>{bikeName(b)}</h2>{b.data.type}
- <Details item={b} fields={bikeFields}/>
+ <Details item={b} fields={bikeFields}/><button onClick={()=>edit('photos',b)}>Foto statiche</button>
  <div className="actions"><button className="light" onClick={()=>edit('bike',b)}>Modifica bici</button>
  <button className="danger" onClick={()=>remove(b)}>Elimina bici</button></div></section>)}</div>
  </>:<section><h2>Inizia dal ciclista</h2><p>Crea un profilo, anche anonimo, per aggiungere le tue biciclette.</p></section>}
