@@ -7,7 +7,7 @@ Ogni fase richiede autorizzazione esplicita. Le funzionalità future in dashboar
 3. Geometria 2D implementata e testata su coordinate sintetiche. Convenzioni in PROJECT_SPEC.md. Integrazione con i punti delle foto nelle fasi successive.
 4. MediaPipe locale implementato con segmenti, correzione manuale e filtro di visibilità. Angoli sulla vista laterale. Da validare su ciclisti reali.
 5. Analisi statica implementata con confronto laterale, scostamenti apparenti, filtri di qualità e controlli di comfort per profilo. Validazione su ciclisti reali ancora da svolgere.
-6. Video su rullo. Verificare fasi della pedalata e angoli nel tempo.
+6. Video laterale su rullo implementato con intervalli, fasi stimate, estremi e correzione per campione. Da validare su filmati reali.
 7. Video senza rullo. Verificare selezione fotogrammi, prospettiva e attendibilità.
 8. Sessioni, confronto ed esportazioni volontarie. Verificare PDF e JSON.
 9. PWA completa. Testare installazione, aggiornamenti, offline e accessibilità su dispositivi reali.

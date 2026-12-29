@@ -62,6 +62,15 @@ I sette profili modificano i controlli funzionali della presa, della seduta o de
 
 Scostamento apparente = 180° meno angolo interno proiettato anca–ginocchio–caviglia. Differenza fra lati = valore assoluto della differenza degli scostamenti. Il calcolo è senza segno. Lo zero geometrico non è un traguardo. Le proiezioni dipendono da prospettiva e fase dei pedali. Non indicano varismo, valgismo o asimmetria strutturale e non producono regolazioni. L’oscillazione richiede più fotogrammi.
 
+## Fase 6 · Video laterale su rullo
+
+- src/video/sample.ts decodifica istanti equidistanti tramite seek del browser a 15 Hz. MediaPipe VIDEO lavora su canvas con lato lungo fino a 800 pixel. Gli istanti richiesti possono differire dai timestamp dei fotogrammi effettivamente decodificati. Le anteprime JPEG sono temporanee. Zero o più persone rilevate lasciano il campione senza punti automatici.
+- src/video/cycles.ts usa le convenzioni della Fase 3. La quota relativa è (y caviglia − y anca) / altezza del fotogramma. Il minimo locale indica il punto alto e il massimo intermedio il punto basso. La discesa precede il punto basso, la risalita lo segue. I nomi indicano il movimento apparente del piede, senza stima delle forze o della fase di spinta.
+- Sono richiesti punti di anca, ginocchio e caviglia utilizzabili secondo la Fase 4, caviglia sotto l’anca e segmenti lunghi almeno il 5% dell’altezza. Campioni esclusi o non validi interrompono la ricerca del giro. Un giro tra due minimi richiede 8–30 intervalli, almeno tre per semigiro, un’escursione di almeno l’8% dell’altezza rispetto a entrambi i minimi e una differenza fra minimi entro l’8%.
+- Per pubblicare nel pannello gli estremi servono almeno due giri e l’80% di campioni validi nel tratto. Ogni angolo richiede inoltre copertura di almeno l’80% sui campioni dei giri completi. I punti di confine condivisi sono contati una sola volta. I valori sono minimi e massimi osservati nei campioni, senza interpolazione. Per gli altri angoli resta necessario verificare individualmente la visibilità dei relativi punti.
+- src/video/Trainer.tsx e Trend.tsx gestiscono lettore, selezione, andamento e revisione. Le correzioni del campione sono locali e non si propagano. Il pannello statico e le sue soglie sono disabilitati. In caso di qualità insufficiente viene chiesta una nuova acquisizione.
+- Parametri tecnici provvisori verificati con serie sintetiche, senza validazione su pedalate reali. Rumore, movimento del bacino, occlusioni, prospettiva e cadenze fuori finestra possono produrre falsi giri o impedirne il riconoscimento. La finestra temporale equivale a circa 30–112,5 giri/minuto. Nessuna deduzione diagnostica.
+
 ## Vincoli delle fasi future
 
 Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico.

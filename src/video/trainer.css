@@ -1,0 +1,7 @@
+.trainer section,.trainer label,.trainer video{display:block;margin:16px 0}
+.trainer video{width:100%;max-height:55vh;background:#103c40}
+.trainer input[type=file]{min-width:0;max-width:100%}
+.trainer label.verify{display:flex}
+.trainer button:disabled{opacity:.55;cursor:default}
+.trainer dl div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.trainer p+p{margin-top:12px}

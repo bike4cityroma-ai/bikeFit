@@ -22,3 +22,9 @@ export async function detect(image:HTMLImageElement, turn:number){
     return frame(turn%180?h:w,turn%180?w:h,result.landmarks[0])
   }finally{model.close()}
 }
+
+export function videoModel(){
+  return PoseLandmarker.createFromOptions({wasmLoaderPath,wasmBinaryPath},{
+    baseOptions:{modelAssetPath:'/pose.task',delegate:'CPU'},runningMode:'VIDEO',numPoses:2
+  })
+}

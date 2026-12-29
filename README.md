@@ -65,3 +65,16 @@ In Foto statiche, dopo aver posizionato i punti, scorrere fino ad Analisi static
 - **Comfort**. Il profilo proposto proviene dalla bici o, se assente, dall’utilizzo del ciclista. Cambiarlo nel pannello non modifica la scheda. Le indicazioni riguardano il controllo da privilegiare. Cambiare un solo parametro per volta e ricontrollare.
 
 Le regole sono in `src/assessment/rules.ts`, l’interfaccia in `src/assessment/Assessment.tsx` e i casi di prova in `test/assessment.test.ts`. Dettagli e limiti in PROJECT_SPEC.md. Per la sola suite unitaria usare `node --test --test-isolation=none test/*.test.ts` con Node 24.
+
+## Fase 6 · Pedalata su rullo
+
+1. Nella dashboard scegliere **Video su rullo** sulla scheda della bici. Usare un video laterale stabile a velocità reale, preferibilmente almeno 30 fps. Inquadrare una sola persona e almeno quattro pedalate regolari. Sono selezionabili MP4 e WebM con codec supportati dal browser.
+2. Riprodurre il filmato e mettere in pausa nei punti desiderati. **Inizio qui** e **Fine qui** delimitano un intervallo di 2–8 secondi. Il tratto iniziale predefinito dura al massimo cinque secondi.
+3. Scegliere il lato vicino, verificare la ripresa e premere **Analizza tratto**. Il browser elabora 15 campioni al secondo. È possibile interrompere la procedura.
+4. Usare i pulsanti del giro per verificare gli estremi stimati. Selezionare la misura nel grafico e toccare la curva o spostare il cursore. Il grafico include anche campioni fuori ciclo. Le statistiche usano solo giri completi.
+5. Controllare l’immagine di ogni campione con lo scheletro. Si possono correggere i punti come nelle foto, escludere un campione e reincluderlo. Il lettore mostra il filmato originale, mentre l’editor mostra il campione scelto. Una nuova analisi o un cambio di intervallo rimuove le correzioni.
+6. Rimuovere il video o uscire per liberare i dati temporanei. Filmato, immagini e risultati non vengono archiviati in IndexedDB.
+
+Il calcolo avviene sulla CPU. Tempi e memoria dipendono dal dispositivo e dal codec. Non usare filmati al rallentatore o riprese di passaggi su strada in questa modalità. La stima è orientativa e non misura direttamente la posizione della pedivella.
+
+I test browser richiedono anche FFmpeg nel PATH con codifica libvpx per creare il filmato sintetico. FFmpeg non è richiesto per usare l’app. Dopo la build eseguire npm test.

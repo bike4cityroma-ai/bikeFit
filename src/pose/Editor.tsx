@@ -2,10 +2,11 @@ import {Assessment} from '../assessment/Assessment'
 import {useState} from 'react'
 import {names,links,usable,measurements,type Frame,type Marker} from './points'
 
-type Props={profile:string,url:string,turn:number,data:Frame,lateral:boolean,change:(next:Frame)=>void}
-export function Editor({profile,url,turn,data,lateral,change}:Props){
+type Props={videoSide?:number,profile:string,url:string,turn:number,data:Frame,lateral:boolean,change:(next:Frame)=>void}
+export function Editor({videoSide,profile,url,turn,data,lateral,change}:Props){
  const {width:w,height:h,points}=data
- const [side,setSide]=useState(()=>Number(points[1].filter(usable).length>points[0].filter(usable).length))
+ const [photoSide,setSide]=useState(()=>Number(points[1].filter(usable).length>points[0].filter(usable).length))
+ const side=videoSide??photoSide
  const [joint,setJoint]=useState(0)
  const row=points[side]
  const selected=row[joint]
@@ -32,8 +33,8 @@ export function Editor({profile,url,turn,data,lateral,change}:Props){
  <div>
  <h2>Controlla i punti</h2>
  <p>Seleziona il lato del ciclista e il punto da correggere, poi tocca la posizione sulla foto. Con la tastiera usa le frecce sulla foto. Il cerchio bianco indica il punto scelto.</p>
- <label>Lato anatomico<select value={side} onChange={e=>setSide(Number(e.target.value))}>
- <option value="0">Sinistro</option><option value="1">Destro</option></select></label>
+ {videoSide===undefined&&<label>Lato anatomico<select value={side} onChange={e=>setSide(Number(e.target.value))}>
+ <option value="0">Sinistro</option><option value="1">Destro</option></select></label>}
  <label>Punto articolare<select value={joint} onChange={e=>setJoint(Number(e.target.value))}>
  {names.map((name,i)=><option value={i} key={name}>{name} · {status(row[i])}</option>)}</select></label>
  </div>
@@ -75,6 +76,6 @@ export function Editor({profile,url,turn,data,lateral,change}:Props){
  <dl>{values.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value===null?'—':value.toLocaleString('it',{maximumFractionDigits:1})+'°'}</dd></div>)}</dl></div>
  :<p>Gli angoli articolari sono disponibili solo nella vista laterale.</p>}
  </section>
- <Assessment key={side+JSON.stringify(points)} data={data} side={side} lateral={lateral} profile={profile}/>
+ {videoSide===undefined&&<Assessment key={side+JSON.stringify(points)} data={data} side={side} lateral={lateral} profile={profile}/>}
  </>
 }

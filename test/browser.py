@@ -122,6 +122,35 @@ with sync_playwright() as pw:
         click('Foto statiche')
         expect(page.get_by_text('0 di 3 foto presenti')).to_be_visible()
         click('Torna alla dashboard')
+        click('Video su rullo')
+        fits()
+        if width == 1366:
+            # Una figura immobile deve restare senza cicli anche con la posa rilevata.
+            from subprocess import run
+            from tempfile import TemporaryDirectory
+            from pathlib import Path
+            with TemporaryDirectory() as folder:
+                source = Path(folder) / 'bike.png'
+                source.write_bytes(picture)
+                movie = Path(folder) / 'test.webm'
+                run(['ffmpeg','-loglevel','error','-loop','1','-i',str(source),
+                     '-t','2.1','-r','15','-c:v','libvpx','-threads','2',str(movie)],check=True)
+                page.locator('.trainer input[type=file]').set_input_files(movie)
+                page.locator('.trainer select').select_option('1')
+                page.locator('.trainer input[type=checkbox]').check()
+                click('Analizza tratto')
+                expect(page.locator('.trainer > section:not(.editor) > p[role=status]')).to_contain_text('0 giri completi',timeout=90000)
+                assert int(page.get_by_text('campioni utilizzabili per il ginocchio').inner_text().split('/')[0]) > 0
+                page.get_by_label('Andamento nel tratto').select_option('1')
+                expect(page.locator('.trainer svg[role=img] circle').first).to_be_visible()
+                expect(page.get_by_text('Qualità insufficiente. Ripeti la ripresa.')).to_be_visible()
+                expect(page.locator('.assessment')).to_have_count(0)
+                click('Successivo')
+                click('Escludi campione')
+                click('Reincludi campione')
+                click('Rimuovi video')
+                expect(page.locator('.trainer video')).to_have_count(0)
+        click('Torna alla dashboard')
         click('Modifica profilo')
         expect(field('height')).to_have_value('170')
         field('height').fill('171')
