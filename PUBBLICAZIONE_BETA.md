@@ -20,4 +20,21 @@ Il collaudo su dispositivo fisico e la verifica delle prestazioni biomeccaniche 
 - Confermati stato attivo e URL dal servizio di hosting. Accesso riservato.
 - Build ricostruita, 38 test unitari superati, 18 risorse e service worker controllati. Copia di distribuzione identica alla build verificata in Fase 10.
 - Anteprima gestita non avviata per errore EPERM sulla porta 4173. L’installazione PWA sulla specifica origine ospitata non è stata verificata in un browser autenticato.
-- Nessun invio al repository GitHub dopo il diniego HTTP 403. La verifica del permesso di scrittura non è riuscita. Il bundle locale conserva la cronologia.
+- Il trasferimento su [GitHub](https://github.com/bike4cityroma-ai/bikeFit) è riuscito dopo l’autorizzazione del connettore. La visibilità pubblica dei sorgenti è indipendente dall’accesso riservato al sito.
+
+## Ripristino da GitHub
+
+Con Git e Node 24, da una cartella senza un progetto chiamato bikeFit, eseguire
+
+```sh
+git clone https://github.com/bike4cityroma-ai/bikeFit.git
+cd bikeFit
+git fsck --full
+git switch --detach v1.0.0-beta.1
+npm ci
+npm run build
+```
+
+Per riprendere il lavoro sulla versione corrente usare `git switch main`. La build è in `dist`. Il ripristino dei sorgenti non recupera i dati personali presenti nei browser.
+
+La verifica su un nuovo clone di `main` al commit `fcb9cbc` ha confermato 59 file identici all’originale, gli 11 commit delle fasi di sviluppo e il tag della beta. Con Node 24 la build corrispondeva byte per byte alla copia locale, incluse le 18 risorse e il service worker.
