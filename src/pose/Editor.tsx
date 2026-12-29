@@ -2,8 +2,8 @@ import {Assessment} from '../assessment/Assessment'
 import {useState} from 'react'
 import {names,links,usable,measurements,type Frame,type Marker} from './points'
 
-type Props={videoSide?:number,profile:string,url:string,turn:number,data:Frame,lateral:boolean,change:(next:Frame)=>void}
-export function Editor({videoSide,profile,url,turn,data,lateral,change}:Props){
+type Props={hideAngles?:boolean,videoSide?:number,profile:string,url:string,turn:number,data:Frame,lateral:boolean,change:(next:Frame)=>void}
+export function Editor({hideAngles,videoSide,profile,url,turn,data,lateral,change}:Props){
  const {width:w,height:h,points}=data
  const [photoSide,setSide]=useState(()=>Number(points[1].filter(usable).length>points[0].filter(usable).length))
  const side=videoSide??photoSide
@@ -71,7 +71,7 @@ export function Editor({videoSide,profile,url,turn,data,lateral,change}:Props){
  <p>Verde indica visibilità stimata ≥ 65%, arancio un punto escluso, blu una correzione manuale. La visibilità non misura la precisione. Se il corpo è coperto, sfocato o in prospettiva, ripeti lo scatto.</p>
  {count<8&&<strong>Riacquisisci la foto se i punti mancanti o incerti non sono distinguibili.</strong>}
  </div>
- {lateral?<div><h3>Angoli 2D · {side?'destra':'sinistra'}</h3>
+ {hideAngles?<p>Angoli sospesi per questo campione. Correggi solo punti chiaramente distinguibili.</p>:lateral?<div><h3>Angoli 2D · {side?'destra':'sinistra'}</h3>
  <p>Verifica il lato vicino alla fotocamera. Il trattino indica un dato non calcolabile. Le correzioni manuali influiscono sui valori.</p>
  <dl>{values.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value===null?'—':value.toLocaleString('it',{maximumFractionDigits:1})+'°'}</dd></div>)}</dl></div>
  :<p>Gli angoli articolari sono disponibili solo nella vista laterale.</p>}

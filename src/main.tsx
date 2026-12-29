@@ -11,7 +11,7 @@ import {bikeName,riderName,type Rider,type Bike,type Sheet} from './model'
 import '@fontsource-variable/manrope'
 import './style.css'
 
-type Page='video'|'photos'|'home'|'dash'|'new'|'edit'|'bike'
+type Page='pass'|'video'|'photos'|'home'|'dash'|'new'|'edit'|'bike'
 const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
 
 function App(){
@@ -73,7 +73,7 @@ function App(){
  {page==='home'?(!busy&&<Home existing={!!current} start={()=>go(current?'dash':'new')}/>)
  :page==='dash'?<fieldset disabled={busy}><Dashboard riders={rows} current={current} choose={choose} edit={go} remove={remove}
  clear={()=>{if(confirm('Cancellare definitivamente tutti i ciclisti e tutte le bici in questo browser?')) write(profiles((store,refresh)=>{store.clear();refresh()}),'')}}/></fieldset>
- :page==='video'&&bike?<Trainer rider={current} bike={bike} mark={markPhotos} close={()=>go('dash')}/>
+ :(page==='video'||page==='pass')&&bike?<Trainer pass={page==='pass'} rider={current} bike={bike} mark={markPhotos} close={()=>go('dash')}/>
  :page==='photos'&&bike?<Photos rider={current} bike={bike} mark={markPhotos} close={()=>go('dash')}/>
  :<SheetForm bike={page==='bike'} initial={page==='edit'?current.data:bike?.data} commit={commit} cancel={()=>go('dash')} busy={busy}/>}
  </main>

@@ -1,3 +1,5 @@
+import {PassReview} from './PassReview'
+import {evaluatePass} from './pass'
 import {Trend} from './Trend'
 import {useEffect,useRef,useState} from 'react'
 import {bikeName,riderName,type Bike,type Rider} from '../model'
@@ -6,11 +8,12 @@ import {analyze,labels,rate,type Sample} from './cycles'
 import {sample} from './sample'
 import './trainer.css'
 
-type Props={rider:Rider,bike:Bike,mark:(present:boolean)=>void,close:()=>void}
+type Props={pass:boolean,rider:Rider,bike:Bike,mark:(present:boolean)=>void,close:()=>void}
 const sec=(t:number)=>t.toFixed(2).replace('.',',')+' s'
 const deg=(v:number)=>v.toFixed(1).replace('.',',')+'°'
 
-export function Trainer({rider,bike,mark,close}:Props){
+export function Trainer({pass,rider,bike,mark,close}:Props){
+ const minimum=pass?0.5:2
  const player=useRef<HTMLVideoElement>(null)
  const task=useRef<AbortController|null>(null)
  const [url,setUrl]=useState('')
@@ -42,7 +45,10 @@ export function Trainer({rider,bike,mark,close}:Props){
   report(0); reset()
   try{
    const frames=await sample(video,start,end,controller.signal,report)
-   if(!controller.signal.aborted) save(frames)
+   if(!controller.signal.aborted){
+    save(frames)
+    if(pass) select(evaluatePass(frames,side).best?.i??Math.floor(frames.length/2))
+   }
   }catch{
    if(!controller.signal.aborted)fail('Analisi interrotta. Verifica codec, supporto WebAssembly e disponibilità del modello locale. Prova un filmato più breve.')
   }finally{report(null)}
@@ -52,9 +58,9 @@ export function Trainer({rider,bike,mark,close}:Props){
  }
  return <div className="trainer">
  <small>{riderName(rider)} · {bikeName(bike)}</small>
- <h1>Video su rullo</h1>
+ <h1>{pass?'Video senza rullo':'Video su rullo'}</h1>
  <section>
- <p>Usa un rullo stabile e una camera fissa, di lato e all’altezza dell’anca. Inquadra un solo ciclista, piedi compresi, con luce uniforme. Pedala regolarmente per almeno quattro giri. Usa velocità reale, preferibilmente 30 fotogrammi al secondo o più.</p>
+ {pass?<p>Usa un’area pianeggiante chiusa al traffico. Fissa la camera fuori dalla traiettoria, in piano all’altezza dell’anca, perpendicolare al percorso. Fai un solo passaggio rettilineo a velocità moderata. Non seguire il ciclista con la camera. Inquadra tutta la bici, senza zoom o grandangolo.</p>:<p>Usa un rullo stabile e una camera fissa, di lato e all’altezza dell’anca. Inquadra un solo ciclista, piedi compresi, con luce uniforme. Pedala regolarmente per almeno quattro giri. Usa velocità reale, preferibilmente 30 fotogrammi al secondo o più.</p>}
  <p>Video e punti restano in memoria fino alla rimozione o all’uscita. Una nuova analisi sostituisce le correzioni.</p>
  <label>Scegli video locale (MP4 o WebM)<input type="file" accept="video/mp4,video/webm" disabled={busy} onChange={e=>{
   const file=e.target.files?.[0];e.target.value=''
@@ -70,15 +76,15 @@ export function Trainer({rider,bike,mark,close}:Props){
  <fieldset disabled={busy}>
  <button className="danger" onClick={()=>replace()}>Rimuovi video</button>
  {duration>0&&<>
- <p>Metti in pausa e imposta gli estremi del tratto da analizzare (2–8 secondi).</p>
+ <p>Metti in pausa e imposta gli estremi del tratto da analizzare ({pass?'0,5':'2'}–8 secondi).</p>
  <div className="actions">
  <button className="light" onClick={()=>{reset();begin(player.current!.currentTime)}}>Inizio qui · {sec(start)}</button>
  <button className="light" onClick={()=>{reset();finish(player.current!.currentTime)}}>Fine qui · {sec(end)}</button>
  </div>
  <label>Lato vicino alla fotocamera<select value={side} onChange={e=>{choose(Number(e.target.value));confirmPose(false)}}>
  <option value="0">Sinistro</option><option value="1">Destro</option></select></label>
- <label className="verify"><input type="checkbox" checked={confirmed} onChange={e=>confirmPose(e.target.checked)}/>Confermo ripresa laterale nitida, lato corretto e pedalata regolare sul rullo.</label>
- {end-start<2||end-start>8?<p role="alert">Seleziona un tratto tra 2 e 8 secondi, con la fine dopo l’inizio.</p>:
+ <label className="verify"><input type="checkbox" checked={confirmed} onChange={e=>confirmPose(e.target.checked)}/>{pass?'Confermo area chiusa al traffico, camera fissa, lato vicino corretto e passaggio nitido di profilo al centro.':'Confermo ripresa laterale nitida, lato corretto e pedalata regolare sul rullo.'}</label>
+ {end-start<minimum||end-start>8?<p role="alert">Seleziona un tratto tra {pass?'0,5':'2'} e 8 secondi, con la fine dopo l’inizio.</p>:
  <button disabled={!confirmed||busy} onClick={run}>Analizza tratto</button>}
  </>}
  </fieldset>
@@ -86,7 +92,8 @@ export function Trainer({rider,bike,mark,close}:Props){
  {busy&&<div className="actions"><span role="status">Analisi locale · {progress}%</span><button onClick={()=>task.current?.abort()}>Interrompi</button></div>}
  {error&&<p role="alert">{error}</p>}
  </section>
- {selected&&confirmed&&<>
+ {selected&&confirmed&&pass&&<PassReview samples={samples} side={side} index={index} select={select} update={update}/>}
+ {selected&&confirmed&&!pass&&<>
  <section>
  <h2>Pedalata · {side?'destra':'sinistra'}</h2>
  <p role="status">{result.valid}/{samples.length} campioni utilizzabili per il ginocchio · {result.cycles.length} giri completi stimati</p>

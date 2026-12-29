@@ -78,3 +78,13 @@ Le regole sono in `src/assessment/rules.ts`, l’interfaccia in `src/assessment/
 Il calcolo avviene sulla CPU. Tempi e memoria dipendono dal dispositivo e dal codec. Non usare filmati al rallentatore o riprese di passaggi su strada in questa modalità. La stima è orientativa e non misura direttamente la posizione della pedivella.
 
 I test browser richiedono anche FFmpeg nel PATH con codifica libvpx per creare il filmato sintetico. FFmpeg non è richiesto per usare l’app. Dopo la build eseguire npm test.
+
+## Fase 7 · Passaggio senza rullo
+
+1. Scegliere **Video senza rullo** sulla scheda della bici. Registrare a velocità reale, in un’area pianeggiante chiusa al traffico. Fissare il telefono all’altezza dell’anca fuori dal percorso. Tenere l’asse della camera orizzontale e perpendicolare alla traiettoria. Non filmare mentre si guida.
+2. Inquadrare un solo ciclista di lato, dalla testa alle ruote, con luce uniforme. Farlo passare a velocità regolare da una parte all’altra del centro. Evitare rotazioni della camera, grandangolo, zoom e passaggi troppo ravvicinati.
+3. Importare un MP4 o WebM supportato e selezionare un tratto di 0,5–8 secondi che comprenda un unico passaggio. Scegliere il lato anatomico vicino, confermare le condizioni e premere **Analizza tratto**.
+4. Controllare il campione proposto e quelli adiacenti. Se necessario correggere i punti chiaramente distinguibili o escludere le immagini sfocate. I controlli si aggiornano a ogni modifica. Il pannello della flessione consente di tornare ai campioni utilizzabili.
+5. Se l’attendibilità è insufficiente, registrare un nuovo passaggio. Per verificare la ripetibilità mantenere lato, velocità e inquadratura simili. Annotare i risultati prima di sostituire il filmato.
+
+La lettura riguarda solo la parte centrale del passaggio e può coprire una frazione di giro. Non usare il valore più basso osservato come misura statica al punto morto inferiore. Le immagini restano temporanee. La suite comprende un video sintetico con l’illustrazione della home in movimento e prove su coordinate simulate.

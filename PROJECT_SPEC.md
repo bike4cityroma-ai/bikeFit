@@ -71,9 +71,18 @@ Scostamento apparente = 180° meno angolo interno proiettato anca–ginocchio–
 - src/video/Trainer.tsx e Trend.tsx gestiscono lettore, selezione, andamento e revisione. Le correzioni del campione sono locali e non si propagano. Il pannello statico e le sue soglie sono disabilitati. In caso di qualità insufficiente viene chiesta una nuova acquisizione.
 - Parametri tecnici provvisori verificati con serie sintetiche, senza validazione su pedalate reali. Rumore, movimento del bacino, occlusioni, prospettiva e cadenze fuori finestra possono produrre falsi giri o impedirne il riconoscimento. La finestra temporale equivale a circa 30–112,5 giri/minuto. Nessuna deduzione diagnostica.
 
-## Vincoli delle fasi future
+## Fase 7 · Passaggi laterali senza rullo
 
-Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico.
+Il lettore e il campionamento locale a 15 Hz sono condivisi con la Fase 6. Per ciascun tratto di 0,5–8 secondi src/video/pass.ts applica regole dedicate al passaggio. PassReview.tsx consente la selezione, correzione ed esclusione. Una nuova analisi sostituisce le modifiche.
+
+- Lato vicino confermato dall’utente. Spalla, anca, ginocchio e caviglia devono passare il filtro di visibilità o essere corretti manualmente. Ciascuno deve distare almeno il 3% dai bordi sui rispettivi assi. Anca fra il 30% e il 70% della larghezza, sotto la spalla e sopra la caviglia. Distanza proiettata spalla–anca almeno 12% dell’altezza, coscia e gamba ciascuna almeno 5%.
+- Servono tre campioni centrali utilizzabili, copertura almeno 80% fra primo e ultimo e al massimo un campione mancante consecutivo. L’anca deve attraversare il centro in uno dei due versi con spostamento netto di almeno il 10% della larghezza. Un ritorno oltre il 2% tra campioni utilizzabili invalida il passaggio.
+- Si controlla la variazione della scala apparente del busto (lunghezza massima divisa per minima, meno uno) entro 15% e l’escursione verticale dell’anca entro 8% dell’altezza. Il campione proposto minimizza la distanza orizzontale dell’anca dal centro. È possibile rivedere anche campioni esclusi. Le correzioni generano una nuova verifica.
+- Se un controllo globale fallisce, la lettura degli angoli è sospesa e si richiede una nuova ripresa. Per passaggi idonei si leggono le misure 2D dei singoli campioni validi e l’andamento della flessione del ginocchio. Nessuna deduzione di giri completi o regolazione da soglie statiche.
+
+I filtri sono euristiche di progetto non validate su strada. Non ricostruiscono la geometria della camera e non correggono la prospettiva. Postura, occlusioni, movimento della camera e distorsione ottica possono alterare i risultati. La verifica umana rimane necessaria. Non si stimano distanze fisiche.
+
+## Vincoli delle fasi future
 
 Valutare nel tempo oscillazione apparente del bacino, allineamento delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
 

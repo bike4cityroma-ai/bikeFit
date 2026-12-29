@@ -151,6 +151,29 @@ with sync_playwright() as pw:
                 click('Rimuovi video')
                 expect(page.locator('.trainer video')).to_have_count(0)
         click('Torna alla dashboard')
+        click('Video senza rullo')
+        fits()
+        if width == 1366:
+            with TemporaryDirectory() as folder:
+                source = Path(folder) / 'bike.png'
+                source.write_bytes(picture)
+                movie = Path(folder) / 'pass.webm'
+                run(['ffmpeg','-loglevel','error','-f','lavfi','-i','color=white:size=900x440:rate=15',
+                     '-loop','1','-i',str(source),'-filter_complex','overlay=x=40+280*t:y=30',
+                     '-t','1.5','-c:v','libvpx','-threads','2',str(movie)],check=True)
+                page.locator('.trainer input[type=file]').set_input_files(movie)
+                page.locator('.trainer select').select_option('1')
+                page.locator('.trainer input[type=checkbox]').check()
+                click('Analizza tratto')
+                expect(page.locator('.pass')).to_be_visible(timeout=90000)
+                print(page.locator('.pass').inner_text(),flush=True)
+                click('Vai al campione più centrale')
+                click('Escludi campione')
+                expect(page.locator('.editor dd')).to_have_count(0)
+                click('Reincludi campione')
+                expect(page.locator('.assessment')).to_have_count(0)
+                click('Rimuovi video')
+        click('Torna alla dashboard')
         click('Modifica profilo')
         expect(field('height')).to_have_value('170')
         field('height').fill('171')
