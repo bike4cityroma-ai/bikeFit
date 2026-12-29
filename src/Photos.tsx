@@ -123,7 +123,7 @@ export function Photos({rider,bike,mark,close}:Props){
  <button onClick={()=>analyze()}>{running?'Elaborazione locale…':'Rileva punti'}</button>
  <button className="light" onClick={()=>analyze(true)}>Inserisci punti a mano</button></div>}
  {shot?.data&&<>
- <Editor key={shot.url} data={shot.data} url={shot.url} turn={shot.turn} lateral={index===0}
+ <Editor profile={bike.data.type || rider.data.use} key={shot.url} data={shot.data} url={shot.url} turn={shot.turn} lateral={index===0}
  change={data=>update({...shot,data})}/>
  <button className="light" onClick={()=>update({url:shot.url,turn:shot.turn})}>Azzera punti</button>
  <p>Ruotando o sostituendo la foto perderai i punti di questa vista.</p></>}

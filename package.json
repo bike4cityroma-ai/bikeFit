@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "npm run test:geometry && node --test test/pose.test.ts && python test/browser.py",
+    "test": "npm run test:geometry && node --test test/pose.test.ts test/assessment.test.ts && python test/browser.py",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

@@ -1,0 +1,8 @@
+.assessment{margin:18px 0}
+.assessment label{display:block;margin:18px 0}
+.assessment .verify{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.verify input{width:21px;height:21px;flex:none;margin:0;accent-color:#006e60}
+.comparison{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.comparison div{flex:1 1 190px;background:#e2f5ee;padding:16px;border-radius:12px}
+.comparison strong{display:block;font-size:26px}
+.assessment li{margin-bottom:10px}

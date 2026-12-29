@@ -2,7 +2,7 @@ export type Sheet = Record<string,string>
 export type Bike = {id:string, data:Sheet}
 export type Rider = Bike & {bikes:Bike[]}
 export type Field = [string,string, ('positive'|'signed'|'notes'|string[])?]
-const types=['Urbana','Cicloturismo','Trekking','Gravel','Bici da corsa','MTB','E-bike']
+export const types=['Urbana','Cicloturismo','Trekking','Gravel','Bici da corsa','MTB','E-bike']
 export const riderFields:Field[]=[
  ['name','Nome o identificativo anonimo'],
  ['use','Utilizzo principale',types],

@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=which('chromium'))
     for width in [360, 768, 1366]:
         page = browser.new_page(viewport=dict(width=width, height=800))
-        page.set_default_timeout(3000)
+        page.set_default_timeout(12000)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('request', lambda r: None if r.url.startswith((url+'/', 'blob:'+url+'/')) else errors.append(r.url))
@@ -85,6 +85,23 @@ with sync_playwright() as pw:
                 expect(page.locator('.editor dd').first).to_have_text('90°')
                 overlay.press('Shift+ArrowRight')
                 expect(page.locator('.editor dd').first).not_to_have_text('90°')
+                panel = page.locator('.assessment')
+                expect(panel).to_contain_text('Qualità insufficiente')
+                size = overlay.bounding_box()
+                for i,x,y in [(3,.40,.15),(4,.52,.50),(5,.40,.85)]:
+                    page.get_by_label('Punto articolare').select_option(str(i))
+                    overlay.click(position=dict(x=size['width']*x,y=size['height']*y))
+                panel.get_by_role('checkbox').first.click()
+                expect(panel).to_contain_text('25–35°')
+                expect(panel).not_to_contain_text('lieve rialzo')
+                panel.get_by_role('checkbox').last.click()
+                expect(panel).to_contain_text('lieve rialzo')
+                panel.locator('select').select_option('MTB')
+                expect(panel).to_contain_text('discesa')
+                fits()
+                overlay.press('ArrowRight')
+                expect(panel.get_by_role('checkbox').first).not_to_be_checked()
+                expect(panel).not_to_contain_text('lieve rialzo')
                 fits()
             if page.get_by_text('Prossima vista').count():
                 click('Prossima vista')

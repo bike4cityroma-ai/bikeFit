@@ -40,13 +40,33 @@ Il modulo src/pose separa rilevamento, mappatura e interfaccia SVG. Esegue Media
 
 Indici sinistra/destra anatomica per spalla 11/12, gomito 13/14, polso 15/16, anca 23/24, ginocchio 25/26, caviglia 27/28, tallone 29/30, avampiede 31/32. Il selettore privilegia inizialmente il lato con più punti utilizzabili. Verificare sempre questa scelta.
 
-Punti fuori foto o assenti sono esclusi. La soglia di visibilità 0,65 in points.ts è una scelta tecnica provvisoria, priva di validazione clinica. Un valore inferiore esclude il punto dai calcoli. La correzione manuale lo rende utilizzabile con provenienza distinta. La visibilità non garantisce posizione corretta. Luce, sfocatura, prospettiva e lato anatomico richiedono verifica umana. Le viste frontale e posteriore mostrano solo i punti e i segmenti. L’integrazione non modifica IndexedDB.
+Punti fuori foto o assenti sono esclusi. La soglia di visibilità 0,65 in points.ts è una scelta tecnica provvisoria, priva di validazione clinica. Un valore inferiore esclude il punto dai calcoli. La correzione manuale lo rende utilizzabile con provenienza distinta. La visibilità non garantisce posizione corretta. Luce, sfocatura, prospettiva e lato anatomico richiedono verifica umana. Nella Fase 4 le viste frontale e posteriore mostrano solo i punti e i segmenti. L’integrazione non modifica IndexedDB.
+
+## Fase 5 · Regole di valutazione statica
+
+### Verifica della misura
+
+La valutazione usa i tre punti della gamba vicina nella laterale ed entrambe le gambe nelle altre viste. Applica la soglia di visibilità della Fase 4, conta i punti manuali e richiede anca sopra il ginocchio e ginocchio sopra la caviglia. Ciascun segmento deve misurare almeno il maggiore fra 12 pixel e il 4% del lato lungo della foto. Nella laterale sospende inoltre il confronto fuori da 10–50° di flessione. Questi limiti sono filtri tecnici provvisori per segmenti corti e pose estreme, privi di validazione clinica. Un rifiuto non prova che la foto sia errata. Se la misura si ripete fuori dai limiti, serve valutazione professionale.
+
+In caso di rifiuto rimangono leggibili i dati geometrici grezzi. Il pannello chiede una nuova acquisizione senza fornire regolazioni. Negli altri casi si attende conferma umana di nitidezza, prospettiva, punti e posizione dei pedali. Cambiando lato o punti si azzerano le conferme. Nessuna stima automatica dell’errore.
+
+### Confronto laterale
+
+Per adulti in assetto convenzionale, con pedivella verticale in basso e piede abituale, il metodo statico Holmes propone 25–35° di flessione, equivalenti a 145–155° interni. Riferimento storico: Holmes JC, Pruitt AL, Whalen NJ. *Lower extremity overuse in bicycling*. Clinics in Sports Medicine, 1994, 13(1), 187–205. Per i limiti dei metodi di altezza sella vedere Bini RR, Hume PA, Croft JL. *Effects of bicycle saddle height on knee injury risk and cycling performance*. Sports Medicine, 2011, 41, 463–476.
+
+Il confronto usa il valore visualizzato arrotondato al decimo, estremi inclusi. Entro la fascia non viene suggerita una variazione. Sotto 25° si può valutare di abbassare poco la sella, sopra 35° di alzarla poco. La direzione compare solo dopo conferma manuale di uno scostamento ripetuto. L’app non archivia né confronta due foto in automatico. Questa fascia storica non è un obiettivo universale o una prescrizione. In particolare non è validata qui su punti MediaPipe, su ciclisti reali o per ogni profilo. Nessuna inferenza dai fastidi o stima in millimetri.
+
+I sette profili modificano i controlli funzionali della presa, della seduta o degli appoggi. Sono indicazioni qualitative di progetto. Non si alterano le soglie articolari per disciplina. Busto, gomito, anca e caviglia restano descrittivi.
+
+### Viste anteriore e posteriore
+
+Scostamento apparente = 180° meno angolo interno proiettato anca–ginocchio–caviglia. Differenza fra lati = valore assoluto della differenza degli scostamenti. Il calcolo è senza segno. Lo zero geometrico non è un traguardo. Le proiezioni dipendono da prospettiva e fase dei pedali. Non indicano varismo, valgismo o asimmetria strutturale e non producono regolazioni. L’oscillazione richiede più fotogrammi.
 
 ## Vincoli delle fasi future
 
 Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico.
 
-Valutare oscillazione apparente del bacino, allineamento apparente delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
+Valutare nel tempo oscillazione apparente del bacino, allineamento delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
 
 Regole verificabili per profilo. Separare misura, qualità, intervallo orientativo, interpretazione, suggerimento e limiti. Ripetere acquisizioni inaffidabili. Evitare diagnosi e attribuzioni automatiche dei fastidi. Modificare una regolazione per volta tra altezza, arretramento e inclinazione sella, manubrio, attacco e appoggio dei piedi, quindi verificare.
 

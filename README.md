@@ -55,3 +55,13 @@ La prima analisi richiede circa 20 MB di risorse locali prima della compressione
 Mantenere la Content Security Policy in index.html. La libreria può tentare di inviare telemetria a Google. Il browser blocca le connessioni esterne e può segnalarlo in console. Nessuna foto è inviata per ottenere il risultato. Il test di rete controlla le richieste effettive. TypeScript mantiene strict sui sorgenti e usa skipLibCheck per la sovrapposizione delle dichiarazioni WebGPU di DOM e MediaPipe.
 
 Dopo la build, npm test include le prove geometriche, la mappatura dei punti e Chromium con un’icona senza soggetto e il disegno della homepage. Queste prove non validano la precisione biomeccanica.
+
+## Fase 5 · Valutazione statica
+
+In Foto statiche, dopo aver posizionato i punti, scorrere fino ad Analisi statica. Se l’app chiede un nuovo scatto, controllare che anca, ginocchio e caviglia siano visibili e ben distanziati. Se la posa resta fuori dai limiti del metodo, chiedere una verifica professionale.
+
+- **Laterale**. Selezionare il lato vicino e verificare la pedivella verticale in basso. Confermare le condizioni solo se sono rispettate. Il confronto riguarda la flessione del ginocchio. Annotare il risultato prima di sostituire la foto. Per uno scostamento, ripetere da zero e confermare la ripetibilità solo se anche la seconda misura è fuori intervallo nella stessa direzione. La verifica è dichiarata da chi usa l’app.
+- **Anteriore e posteriore**. Confermare la posizione centrata e le pedivelle orizzontali. Confrontare gli scostamenti apparenti in gradi evitando di dedurre un problema anatomico.
+- **Comfort**. Il profilo proposto proviene dalla bici o, se assente, dall’utilizzo del ciclista. Cambiarlo nel pannello non modifica la scheda. Le indicazioni riguardano il controllo da privilegiare. Cambiare un solo parametro per volta e ricontrollare.
+
+Le regole sono in `src/assessment/rules.ts`, l’interfaccia in `src/assessment/Assessment.tsx` e i casi di prova in `test/assessment.test.ts`. Dettagli e limiti in PROJECT_SPEC.md. Per la sola suite unitaria usare `node --test --test-isolation=none test/*.test.ts` con Node 24.

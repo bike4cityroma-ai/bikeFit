@@ -32,7 +32,7 @@ export function Dashboard({riders,current,choose,edit,remove,clear}:Props){
  <button className="danger" onClick={()=>remove(b)}>Elimina bici</button></div></section>)}</div>
  </>:<section><h2>Inizia dal ciclista</h2><p>Crea un profilo, anche anonimo, per aggiungere le tue biciclette.</p></section>}
  <h2>Funzioni future</h2>
- <div className="cards">{['Interpretazione della postura','Video con e senza rullo','Valutazione biomeccanica e report'].map(title=><section key={title}><small>IN PROGRAMMA</small><h3>{title}</h3></section>)}</div>
+ <div className="cards">{['Video con e senza rullo','Archivio sessioni e report'].map(title=><section key={title}><small>IN PROGRAMMA</small><h3>{title}</h3></section>)}</div>
  {current&&<button className="danger" onClick={clear}><Trash2/>Cancella tutti i dati locali</button>}
  </>
 }
