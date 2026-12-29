@@ -1,0 +1,10 @@
+.offline{width:min(1120px,92%);margin:10px auto 0;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:14px}
+.offline span{display:flex;align-items:center;gap:6px;font-weight:700}
+.offline svg{width:18px;height:18px}
+.offline details{margin:0 0 0 auto;max-width:100%}
+.offline button{padding:10px 14px}
+:focus-visible{outline:3px solid #aa4300;outline-offset:3px}
+.skip{position:absolute;left:8px;top:-150px;background:white;color:#103c40;padding:12px;z-index:5}
+.skip:focus{top:8px}
+input,textarea,select{border-color:#647f79;font-size:16px}
+@media(max-width:740px){nav button{min-height:44px}}

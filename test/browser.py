@@ -18,6 +18,11 @@ with sync_playwright() as pw:
         page.on('request', lambda r: None if r.url.startswith((url+'/', 'blob:'+url+'/')) else errors.append(r.url))
         page.on('dialog', lambda d: d.accept())
         page.goto(url)
+        expect(page.get_by_text('Pronta offline', exact=True)).to_be_visible(timeout=30000)
+        page.wait_for_function('!!navigator.serviceWorker.controller')
+        server.shutdown()
+        page.context.set_offline(True)
+        assert page.reload().from_service_worker
         if width == 1366:
             picture = page.locator(".hero>svg").screenshot()
 
@@ -227,5 +232,6 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(f'OK {width}px')
         page.close()
+        Thread(target=server.serve_forever, daemon=True).start()
     browser.close()
 server.shutdown()

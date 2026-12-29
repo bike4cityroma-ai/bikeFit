@@ -1,6 +1,6 @@
 # Bike4City BikeFit
 
-Applicazione gratuita per APS BIKE4CiTY ETS e la ciclofficina sociale InControPedale. La Fase 1 raccoglie dati dichiarati dal ciclista. Non esegue valutazioni mediche o biomeccaniche.
+Applicazione gratuita per APS BIKE4CiTY ETS e la ciclofficina sociale InControPedale. Raccoglie misure e permette di esaminare la postura in foto o video. Le valutazioni sono orientative e non sostituiscono un professionista.
 
 ## Avvio locale
 
@@ -21,7 +21,7 @@ Dopo la build eseguire `npm test`. Richiede Python 3 con Playwright e Chromium. 
 
 ## Struttura
 
-In src, main.tsx coordina la navigazione, Home e Dashboard presentano le pagine, SheetForm genera i campi definiti in model.ts e storage.ts gestisce IndexedDB. In public sono presenti manifest e icone. Non sono inclusi service worker, supporto offline garantito o procedure di deploy.
+In src, main.tsx coordina la navigazione, Home e Dashboard presentano le pagine, SheetForm genera i campi definiti in model.ts e storage.ts gestisce IndexedDB. In public sono presenti manifest e icone. La build genera il service worker locale. Il progetto non effettua deploy.
 
 Consultare PROJECT_SPEC.md, ROADMAP.md e AGENTS.md prima di estendere il progetto.
 
@@ -106,3 +106,20 @@ Ogni bici ha un proprio **Archivio sessioni** nella dashboard. I profili già pr
 **Scarica PDF** e **Scarica JSON** esportano volontariamente la sola sessione selezionata. Il PDF è generato con pdfmake e caratteri locali caricati su richiesta. Il JSON versione 1 contiene valori originali e righe di confronto. Non è un backup dell’intero archivio. Nome e scheda del ciclista sono esclusi. Controllare nomi delle bici, qualità e note libere prima di condividere. Eliminare una sessione non rimuove i file già scaricati.
 
 Per i test browser è necessario anche pdftotext (Poppler). I test usano un profilo temporaneo e dati sintetici per verificare persistenza, confronto ed esportazioni.
+
+## Fase 9 · Installazione e uso senza rete
+
+Per provare la PWA sul PC usare Node 24, eseguire `npm ci`, `npm run build` e `npm run preview`. Aprire il localhost indicato da Vite, mantenendo lo stesso indirizzo e la stessa porta nelle prove successive. Per una build già pronta basta servire il contenuto di dist alla radice di un sito HTTPS dedicato o su localhost. Non aprire index.html come file. Il server di sviluppo di Vite non registra il service worker.
+
+1. Al primo avvio mantenere la connessione fino alla comparsa di **Pronta offline**. Occorrono circa 22 MB di spazio per le risorse e spazio aggiuntivo durante gli aggiornamenti. Usare un profilo normale, fuori dalla navigazione privata.
+2. Su Android e PC premere **Installa BikeFit** se disponibile, oppure usare il comando di installazione del browser. Su iPhone e iPad usare Safari, Condividi e Aggiungi alla schermata Home. Aprire anche l’app installata con la rete attiva la prima volta. Su un altro dispositivo localhost indica il dispositivo stesso. Per usare la PWA sul telefono da un server remoto serve HTTPS.
+3. Chiudere e riaprire l’app senza rete. Provare una scheda, l’analisi di un file locale e il download del report. Foto e filmati devono essere disponibili sul dispositivo. I file presenti solo nel cloud non sono accessibili senza connessione.
+4. Prima di scegliere **Aggiorna BikeFit** salvare le sessioni e chiudere eventuali altre finestre dell’app. Si può rinviare la conferma o chiudere tutte le finestre per consentire l’attivazione automatica della versione pronta. In caso di download incompleto verificare lo spazio e la connessione e riprovare.
+
+La cache contiene solo file applicativi. I profili in IndexedDB possono essere separati tra browser e app installata. Il browser può liberare lo spazio locale. Tenere una copia dei report importanti prima di pulire i dati del sito o disinstallare. Nessuna procedura di sincronizzazione o ripristino automatico.
+
+### Verifiche
+
+La suite `npm test` include `npm run test:pwa`. Dopo la build, la prova PWA usa Chromium in un profilo temporaneo, verifica il manifest, la navigazione da tastiera, controlli automatici axe-core sulle schermate iniziali, cache a server fermo e aggiornamenti. Per il test completo installare anche FFmpeg e pdftotext. I controlli automatici non certificano la conformità WCAG.
+
+Per il collaudo fisico verificare su Android e PC l’installazione, l’avvio dall’icona in modalità aereo, il caricamento di media locali, i download, il ritorno online e gli aggiornamenti. Controllare anche ingrandimento, lettore di schermo e uso con tastiera e touch.

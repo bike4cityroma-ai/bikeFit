@@ -1,3 +1,4 @@
+import {Offline} from './pwa/Offline'
 import {ArchiveContext} from './archive/Capture'
 import {Archive} from './archive/Archive'
 import type {Session} from './archive/session'
@@ -82,13 +83,15 @@ function App(){
   }else if(confirm('Eliminare '+riderName(current)+' e tutte le sue biciclette?')) write(save(current),'')
  }
  return <>
- <header><nav>
+ <a className="skip" href="#contenuto">Vai al contenuto</a>
+ <header><nav aria-label="Principale">
  <button disabled={busy} onClick={()=>go('home')}><Logo/>BIKE<span>4</span>CITY <b>BikeFit</b></button>
  <button disabled={busy} aria-current={page==='home'?'page':undefined} onClick={()=>go('home')}>Home</button>
  <button disabled={busy} aria-current={page==='dash'?'page':undefined} onClick={()=>go('dash')}>Dashboard</button>
  </nav></header>
+ {import.meta.env.PROD&&<Offline/>}
  <ArchiveContext.Provider value={bike?{bike,busy,persist}:null}>
- <main>
+ <main id="contenuto" tabIndex={-1}>
  {error&&<p role="alert">{error}</p>}
  {page==='home'?(!busy&&<Home existing={!!current} start={()=>go(current?'dash':'new')}/>)
  :page==='dash'?<fieldset disabled={busy}><Dashboard riders={rows} current={current} choose={choose} edit={go} remove={remove}

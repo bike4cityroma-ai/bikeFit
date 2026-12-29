@@ -102,3 +102,13 @@ Valutare nel tempo oscillazione apparente del bacino, allineamento delle ginocch
 Regole verificabili per profilo. Separare misura, qualità, intervallo orientativo, interpretazione, suggerimento e limiti. Ripetere acquisizioni inaffidabili. Evitare diagnosi e attribuzioni automatiche dei fastidi. Modificare una regolazione per volta tra altezza, arretramento e inclinazione sella, manubrio, attacco e appoggio dei piedi, quindi verificare.
 
 Eventuale sincronizzazione futura solo facoltativa.
+
+## Fase 9 · PWA
+
+La build di produzione viene servita alla radice di un’origine dedicata. Il manifest dichiara identità, ambito, modalità standalone, lingua e icone da 192 e 512 px. Il pulsante di installazione è mostrato quando il browser rende disponibile il prompt. Le istruzioni alternative restano disponibili nei browser senza prompt.
+
+Dopo Vite, scripts/offline.mjs genera dist/sw.js dalla lista dei file prodotti e dal modello scripts/worker.js. Il digest SHA-256 di ciascuna risorsa è usato per verificarne l’integrità. Una modifica alle risorse o al worker cambia la versione della cache. L’installazione richiede il completamento di tutta la lista, inclusi modello, runtime WebAssembly, font e moduli caricati su richiesta. Un aggiornamento non integro lascia attiva la versione precedente.
+
+Il worker gestisce soltanto richieste GET locali per i percorsi della build, con / associato a /index.html. Non intercetta le richieste Range o gli URL blob dei media. Il pulsante di aggiornamento richiede conferma e segnala finestre concorrenti. All’attivazione vengono rimosse solo le vecchie cache con prefisso bike4city-bikefit-. IndexedDB non viene modificato dall’aggiornamento. Il browser può eliminare dati locali in condizioni di spazio insufficiente.
+
+Il widget src/pwa/Offline.tsx distingue la disponibilità della rete segnalata dal browser dalla preparazione della cache. Il pacchetto da servire è l’intera cartella dist. La build deve restare coerente durante la distribuzione e il server deve consentire la rivalidazione del worker. Nessuna pubblicazione è prevista nella fase.

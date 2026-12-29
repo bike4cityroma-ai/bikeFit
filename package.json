@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "npm run test:geometry && node --test test/pose.test.ts test/assessment.test.ts test/video.test.ts test/pass.test.ts test/archive.test.ts && python test/browser.py",
+    "test": "npm run test:geometry && node --test test/pose.test.ts test/assessment.test.ts test/video.test.ts test/pass.test.ts test/archive.test.ts && python test/browser.py && npm run test:pwa",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
     "preview": "vite preview",
-    "test:geometry": "node --test test/angles.test.ts"
+    "test:geometry": "node --test test/angles.test.ts",
+    "test:pwa": "python test/pwa.py"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +26,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@webgpu/types": "^0.1.74",
+    "axe-core": "^4.14.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },
