@@ -1,14 +1,15 @@
 {
   "name": "bike4city-bikefit",
-  "version": "1.0.0",
+  "version": "1.0.0-beta.1",
   "description": "",
   "scripts": {
-    "test": "npm run test:geometry && node --test test/pose.test.ts test/assessment.test.ts test/video.test.ts test/pass.test.ts test/archive.test.ts && python test/browser.py && npm run test:pwa",
+    "test": "npm run test:geometry && node --test test/pose.test.ts test/assessment.test.ts test/video.test.ts test/pass.test.ts test/archive.test.ts && python test/browser.py && npm run test:pwa && npm run test:beta",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs && node scripts/check-build.mjs",
     "preview": "vite preview",
     "test:geometry": "node --test test/angles.test.ts",
-    "test:pwa": "python test/pwa.py"
+    "test:pwa": "python test/pwa.py",
+    "test:beta": "python test/beta.py"
   },
   "keywords": [],
   "author": "",

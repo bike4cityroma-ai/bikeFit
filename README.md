@@ -1,5 +1,7 @@
 # Bike4City BikeFit
 
+**Versione 1.0.0-beta.1** · [Avvio e protocollo di collaudo](COLLAUDO_BETA.md)
+
 Applicazione gratuita per APS BIKE4CiTY ETS e la ciclofficina sociale InControPedale. Raccoglie misure e permette di esaminare la postura in foto o video. Le valutazioni sono orientative e non sostituiscono un professionista.
 
 ## Avvio locale
@@ -123,3 +125,9 @@ La cache contiene solo file applicativi. I profili in IndexedDB possono essere s
 La suite `npm test` include `npm run test:pwa`. Dopo la build, la prova PWA usa Chromium in un profilo temporaneo, verifica il manifest, la navigazione da tastiera, controlli automatici axe-core sulle schermate iniziali, cache a server fermo e aggiornamenti. Per il test completo installare anche FFmpeg e pdftotext. I controlli automatici non certificano la conformità WCAG.
 
 Per il collaudo fisico verificare su Android e PC l’installazione, l’avvio dall’icona in modalità aereo, il caricamento di media locali, i download, il ritorno online e gli aggiornamenti. Controllare anche ingrandimento, lettore di schermo e uso con tastiera e touch.
+
+## Fase 10 · Beta per il collaudo
+
+Usare Node 24, `npm ci`, `npm run build` e `npm test`. La build controlla i file del pacchetto, il modello locale e le impronte del service worker. Si può ripetere il controllo sulla PWA estratta con `node scripts/check-build.mjs percorso-cartella` dalla radice dei sorgenti. La suite dedicata `npm run test:beta` richiede la build aggiornata e verifica avvio con errore di archivio, controlli manuali, accessibilità e conflitti tra finestre.
+
+Le verifiche tecniche sono distinte dalla valutazione sul campo. Consultare COLLAUDO_BETA.md prima di usare la beta con persone reali.

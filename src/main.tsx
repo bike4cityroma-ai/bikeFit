@@ -1,3 +1,4 @@
+import {version} from '../package.json'
 import {Offline} from './pwa/Offline'
 import {ArchiveContext} from './archive/Capture'
 import {Archive} from './archive/Archive'
@@ -28,13 +29,25 @@ function App(){
  const [busy,wait]=useState(true)
  const current=rows.find(r=>r.id===selected)??rows[0]
 
- useEffect(()=>{
+ const [unavailable,blocked]=useState(false)
+ function load(){
+  blocked(false)
+  fail('')
   profiles().then(data=>{setRows(data); wait(false)})
-   .catch(()=>fail('Archivio non disponibile. Consenti IndexedDB nel browser e ricarica.'))
- },[])
+   .catch(()=>{
+    blocked(true)
+    fail('Archivio non disponibile. Consenti il salvataggio dei dati del sito nel browser, poi riprova.')
+   })
+ }
+ useEffect(load,[])
+ useEffect(()=>{
+  if(page!=='home') document.getElementById('contenuto')?.focus({preventScroll:true})
+ },[page])
+
 
  function go(next:Page,item?:Bike){
   if(hasPhotos && !confirm('Uscire e rimuovere i contenuti temporanei dalla memoria dell’app?')) return
+  fail('')
   markPhotos(false)
   setBike(item)
   setPage(next)
@@ -93,6 +106,7 @@ function App(){
  <ArchiveContext.Provider value={bike?{bike,busy,persist}:null}>
  <main id="contenuto" tabIndex={-1}>
  {error&&<p role="alert">{error}</p>}
+ {unavailable&&<button onClick={load}>Riprova apertura archivio</button>}
  {page==='home'?(!busy&&<Home existing={!!current} start={()=>go(current?'dash':'new')}/>)
  :page==='dash'?<fieldset disabled={busy}><Dashboard riders={rows} current={current} choose={choose} edit={go} remove={remove}
  clear={()=>{if(confirm('Cancellare definitivamente tutti i ciclisti e tutte le bici in questo browser?')) write(profiles((store,refresh)=>{store.clear();refresh()}),'')}}/></fieldset>
@@ -101,7 +115,7 @@ function App(){
  :page==='photos'&&bike?<Photos rider={current} bike={bike} mark={markPhotos} close={()=>go('dash')}/>
  :<SheetForm bike={page==='bike'} initial={page==='edit'?current.data:bike?.data} commit={commit} cancel={()=>go('dash')} busy={busy}/>}
  </main></ArchiveContext.Provider>
- <footer>APS BIKE4CiTY ETS · InControPedale
+ <footer>APS BIKE4CiTY ETS · InControPedale · BikeFit {version}
  <p>Strumento orientativo. Non è un dispositivo medico e non sostituisce una valutazione biomeccanica professionale.</p></footer>
  </>
 }

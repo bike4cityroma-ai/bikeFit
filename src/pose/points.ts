@@ -10,7 +10,7 @@ export function frame(width:number,height:number, landmarks:readonly (Point & {v
   const points=[0,1].map(side=>ids.map(id=>{
     const p=landmarks[id+side]
     if(!p || !(p.x>=0 && p.x<=1 && p.y>=0 && p.y<=1)) return null
-    return {x:p.x*width,y:p.y*height,visibility:p.visibility}
+    return {x:p.x*width,y:p.y*height,visibility:Number.isFinite(p.visibility)&&p.visibility>=0&&p.visibility<=1?p.visibility:0}
   }))
   return {width,height,points}
 }

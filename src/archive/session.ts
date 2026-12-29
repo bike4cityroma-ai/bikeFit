@@ -43,3 +43,15 @@ export function download(blob:Blob,name:string){
  link.click()
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
+
+// Accetta una sola delle due letture. Se presenti entrambe, ammette
+// un decimo di grado per l'arrotondamento indipendente dei due valori.
+export function manualIssue(angles:Sheet){
+ for(const [joint,flex,internal] of [['Ginocchio',0,1],['Gomito',4,5]] as const){
+  const a=angles[angleNames[flex]],b=angles[angleNames[internal]]
+  if(a && b && Math.abs(Number(a)+Number(b)-180)>0.10000001)
+   return joint+': flessione e angolo interno devono sommare 180°. Puoi anche inserire solo uno dei due valori.'
+ }
+ if(Number(angles[angleNames[3]])>90) return 'Il busto rispetto all’orizzontale deve essere compreso tra 0° e 90°.'
+ return ''
+}

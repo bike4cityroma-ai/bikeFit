@@ -4,7 +4,7 @@ import {Figure} from './Figure'
 export function Home({start,existing}:{start:()=>void,existing:boolean}){
  return <>
  <section className="hero">
- <div><small>INCONTROPEDALE • CICLOFFICINA SOCIALE</small>
+ <div><small>INCONTROPEDALE • CICLOFFICINA SOCIALE • BETA</small>
  <h1>La tua bici,<br/><em>su misura.</em></h1>
  <p>Raccogli le tue misure e le regolazioni di ogni bicicletta. Il primo passo per pedalare con più comfort.</p>
  <button onClick={start}>{existing?'Apri dashboard':'Crea profilo'} <ArrowRight/></button></div>

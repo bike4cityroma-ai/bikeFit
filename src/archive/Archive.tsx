@@ -1,7 +1,7 @@
 import {useContext,useState} from 'react'
 import {bikeName} from '../model'
 import {ArchiveContext} from './Capture'
-import {angleNames,comparison,createSession,download,notice,report,setupFields,type Session} from './session'
+import {angleNames,manualIssue,comparison,createSession,download,notice,report,setupFields,type Session} from './session'
 import './archive.css'
 
 export function Archive({close}:{close:()=>void}){
@@ -16,8 +16,23 @@ export function Archive({close}:{close:()=>void}){
   try{(await import('./pdf')).exportPdf(s)}
   catch{fail('PDF non disponibile. Riprova o scarica il JSON.')}
  }
- if(draft) return <form className="archive" onSubmit={async e=>{
+ if(draft) return <form className="archive" onChange={()=>fail('')} onInvalid={event=>{
+  const details=(event.target as HTMLElement).closest('details')
+  if(details) details.open=true
+ }} onSubmit={async e=>{
   e.preventDefault()
+  for(const key of ['before','after'] as const){
+   const stage=draft[key]
+   const issue=stage.source==='Manuale'&&manualIssue(stage.angles)
+   if(issue){
+    fail((key==='before'?'Prima · ':'Dopo · ')+issue)
+    const panel=e.currentTarget.querySelectorAll('details')[key==='before'?0:1]
+    panel.open=true
+    panel.querySelector('summary')?.focus()
+    return
+   }
+  }
+  fail('')
   const next=[draft,...items.filter(s=>s.id!==draft.id)]
   if(await persist(next)){select(draft.id);edit(undefined)}
  }}>
@@ -36,6 +51,7 @@ export function Archive({close}:{close:()=>void}){
    <input type="number" step="any" min={type==='positive'?0.01:undefined} value={stage.setup[name]??''}
     onChange={e=>update({setup:{...stage.setup,[name]:e.target.value}})}/></label>)}</div>
    <details><summary>Angoli in gradi · {stage.source==='Manuale'?'inserimento manuale':'rilievo acquisito'}</summary>
+   {error.startsWith(key==='before'?'Prima · ':'Dopo · ')&&<p role="alert">{error}</p>}
    <div className="fields">{keys.map(name=><label key={name}>{name}
    <input type="number" step="any" min="0" max="180" readOnly={stage.source!=='Manuale'} value={stage.angles[name]??''}
     onChange={e=>update({angles:{...stage.angles,[name]:e.target.value}})}/></label>)}</div></details>
@@ -43,7 +59,7 @@ export function Archive({close}:{close:()=>void}){
  })}
  <label>Modifiche effettuate<textarea rows={3} value={draft.changes} onChange={e=>edit({...draft,changes:e.target.value})}/></label>
  <label>Osservazioni<textarea rows={3} value={draft.notes} onChange={e=>edit({...draft,notes:e.target.value})}/></label>
- <div className="actions"><button>Salva sessione</button><button type="button" className="light" onClick={()=>edit(undefined)}>Annulla</button></div>
+ <div className="actions"><button>Salva sessione</button><button type="button" className="light" onClick={()=>{fail('');edit(undefined)}}>Annulla</button></div>
  </fieldset></form>
  return <div className="archive">
  <small>{bikeName(bike)}</small><h1>Archivio sessioni</h1>

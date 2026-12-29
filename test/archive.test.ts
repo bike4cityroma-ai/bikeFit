@@ -22,3 +22,15 @@ test('Le misure sono accoppiate per nome',()=>{
  s.after.angles={Gomito:'25',Anca:'111.2'}
  assert.deepEqual(comparison(s).slice(-2).map(row=>row[3]),['-9.1','+5'])
 })
+
+import {manualIssue,angleNames} from '../src/archive/session.ts'
+test('Angoli manuali supplementari, incompleti o incoerenti',()=>{
+ for(const [a,b] of [[0,1],[4,5]]){
+  const pair=(x:string,y:string)=>({[angleNames[a]]:x,[angleNames[b]]:y})
+  assert.equal(manualIssue(pair('0','180')),'')
+  assert.equal(manualIssue(pair('30','')),'')
+  assert.equal(manualIssue(pair('30.1','150')),'')
+  assert.ok(manualIssue(pair('40','150')))
+ }
+ assert.ok(manualIssue({[angleNames[3]]:'91'}))
+})

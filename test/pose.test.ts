@@ -22,3 +22,12 @@ test('Punti fuori foto, soglia e correzione manuale',()=>{
  row[4]={...row[4]!,manual:true}
  assert.equal(measurements(row).knee.flexionDeg,90)
 })
+
+test('Una visibilità non valida viene esclusa dal calcolo',()=>{
+ for(const visibility of [NaN,Infinity,-1,1.1]){
+  const points=Array.from({length:33},()=>({x:0.5,y:0.5,visibility}))
+  const marker=frame(600,400,points).points[0][0]
+  assert.equal(marker?.visibility,0)
+  assert.equal(usable(marker),false)
+ }
+})

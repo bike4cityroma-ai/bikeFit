@@ -71,3 +71,12 @@ test('Coordinate non finite e scale estreme', () => {
   for (const k of [1e-250, 1e250])
     close(internalDeg(p(k,0), origin, p(-k,k)), 135)
 })
+
+test('Verifica indipendente con prodotto scalare e arccos su 360 direzioni',()=>{
+ for(let degree=0;degree<360;degree++){
+  const t=degree*Math.PI/180
+  const x=4*Math.cos(t),y=4*Math.sin(t)
+  const expected=Math.acos(Math.max(-1,Math.min(1,(3*x+4*y)/(5*Math.hypot(x,y)))))*180/Math.PI
+  close(internalDeg(p(103,204),p(100,200),p(100+x,200+y)),expected)
+ }
+})

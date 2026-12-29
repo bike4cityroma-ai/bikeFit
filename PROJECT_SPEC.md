@@ -112,3 +112,11 @@ Dopo Vite, scripts/offline.mjs genera dist/sw.js dalla lista dei file prodotti e
 Il worker gestisce soltanto richieste GET locali per i percorsi della build, con / associato a /index.html. Non intercetta le richieste Range o gli URL blob dei media. Il pulsante di aggiornamento richiede conferma e segnala finestre concorrenti. All’attivazione vengono rimosse solo le vecchie cache con prefisso bike4city-bikefit-. IndexedDB non viene modificato dall’aggiornamento. Il browser può eliminare dati locali in condizioni di spazio insufficiente.
 
 Il widget src/pwa/Offline.tsx distingue la disponibilità della rete segnalata dal browser dalla preparazione della cache. Il pacchetto da servire è l’intera cartella dist. La build deve restare coerente durante la distribuzione e il server deve consentire la rivalidazione del worker. Nessuna pubblicazione è prevista nella fase.
+
+## Fase 10 · Prima beta
+
+La versione è indicata nella home e nel piè di pagina. Nessuna modifica al formato IndexedDB. In caso di apertura fallita l’utente può riprovare senza cancellare i dati. Un conflitto fra schede non sovrascrive i valori presenti nel database.
+
+Se nel modulo manuale sono presenti sia l’angolo interno sia la flessione del ginocchio o del gomito, la somma deve essere 180° con tolleranza 0,1° per arrotondamento. Si può inserire una sola lettura. Il busto è compreso fra 0° e 90°. Un indice di visibilità non finito o esterno a [0,1] viene trattato come zero. Questi controlli sono matematici e non stabiliscono l’attendibilità anatomica.
+
+Il controllo di build verifica elenco delle risorse statiche, integrità del modello Lite, corrispondenza delle impronte della cache e presenza della politica locale di connessione. I pacchetti non includono i profili o i file multimediali usati nei test.
