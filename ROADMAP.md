@@ -9,7 +9,7 @@ Ogni fase richiede autorizzazione esplicita. Le funzionalità future in dashboar
 5. Analisi statica implementata con confronto laterale, scostamenti apparenti, filtri di qualità e controlli di comfort per profilo. Validazione su ciclisti reali ancora da svolgere.
 6. Video laterale su rullo implementato con intervalli, fasi stimate, estremi e correzione per campione. Da validare su filmati reali.
 7. Passaggio laterale senza rullo implementato con selezione centrale, controlli di prospettiva e revisione manuale. Validazione su filmati reali ancora da svolgere.
-8. Sessioni, confronto ed esportazioni volontarie. Verificare PDF e JSON.
+8. Archivio locale per bici, confronto prima e dopo, download PDF e JSON implementati.
 9. PWA completa. Testare installazione, aggiornamenti, offline e accessibilità su dispositivi reali.
 
 Hosting e sincronizzazione sono decisioni separate. Nessun deploy automatico.

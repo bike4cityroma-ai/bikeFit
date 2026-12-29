@@ -88,3 +88,21 @@ I test browser richiedono anche FFmpeg nel PATH con codifica libvpx per creare i
 5. Se l’attendibilità è insufficiente, registrare un nuovo passaggio. Per verificare la ripetibilità mantenere lato, velocità e inquadratura simili. Annotare i risultati prima di sostituire il filmato.
 
 La lettura riguarda solo la parte centrale del passaggio e può coprire una frazione di giro. Non usare il valore più basso osservato come misura statica al punto morto inferiore. Le immagini restano temporanee. La suite comprende un video sintetico con l’illustrazione della home in movimento e prove su coordinate simulate.
+
+## Fase 8 · Archivio e report
+
+Ogni bici ha un proprio **Archivio sessioni** nella dashboard. I profili già presenti non richiedono conversioni. Le sessioni restano nel browser fino alla cancellazione dei dati, della bici o del profilo.
+
+### Dall’analisi al confronto
+
+1. Nelle foto confermare la posa dopo aver controllato i punti. Nei video selezionare un campione utilizzabile oppure, per il rullo, gli estremi disponibili dei giri completi.
+2. In **Destinazione** lasciare **Nuova sessione · prima** e premere **Salva rilievo**. Si registrano data locale, identificazione della bici, quote correnti, origine, qualità e valori numerici. Non si conservano foto, filmati o coordinate.
+3. Annotare l’intervento, aggiornare le quote nella scheda della bici e ripetere l’acquisizione con modalità, lato e fase equivalenti. Selezionare **Dopo** per la sessione desiderata. La conferma sostituisce l’intero rilievo finale, comprese le quote. Il primo rilievo resta invariato.
+4. In **Archivio sessioni** scegliere la data e il codice. Con **Modifica sessione** completare osservazioni, qualità e modifiche effettuate. I valori angolari acquisiti sono in sola lettura. La correzione delle quote storiche non cambia la scheda della bici.
+5. Con **Nuova sessione** si può invece registrare un confronto a mano. Inserire solo le misure note e specificare nelle note lato, posa e metodo. Ogni sessione contiene una coppia di rilievi. Per altre viste creare sessioni distinte.
+
+### Esportazione e privacy
+
+**Scarica PDF** e **Scarica JSON** esportano volontariamente la sola sessione selezionata. Il PDF è generato con pdfmake e caratteri locali caricati su richiesta. Il JSON versione 1 contiene valori originali e righe di confronto. Non è un backup dell’intero archivio. Nome e scheda del ciclista sono esclusi. Controllare nomi delle bici, qualità e note libere prima di condividere. Eliminare una sessione non rimuove i file già scaricati.
+
+Per i test browser è necessario anche pdftotext (Poppler). I test usano un profilo temporaneo e dati sintetici per verificare persistenza, confronto ed esportazioni.

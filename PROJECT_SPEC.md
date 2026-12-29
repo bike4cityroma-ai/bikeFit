@@ -82,10 +82,23 @@ Il lettore e il campionamento locale a 15 Hz sono condivisi con la Fase 6. Per c
 
 I filtri sono euristiche di progetto non validate su strada. Non ricostruiscono la geometria della camera e non correggono la prospettiva. Postura, occlusioni, movimento della camera e distorsione ottica possono alterare i risultati. La verifica umana rimane necessaria. Non si stimano distanze fisiche.
 
+## Fase 8 · Sessioni locali e report
+
+In IndexedDB ogni bici può contenere un array sessions. Se assente, equivale a un archivio vuoto. La struttura del database rimane alla versione 1. Le scritture usano la transazione con controllo della versione del profilo. La cancellazione della bici o del profilo elimina le sessioni associate.
+
+Una sessione conserva codice, data locale, denominazione storica della bici, due rilievi, osservazioni e modifiche effettuate. Ogni rilievo contiene quote tecniche con le unità della scheda bici, angoli in gradi, origine e qualità. Nessun contenuto multimediale. Il salvataggio avviene solo su comando esplicito. La data è quella della sessione e può essere modificata.
+
+- Foto laterale con sette valori geometrici disponibili dopo conferma. Viste anteriore e posteriore con scostamenti proiettati e differenza assoluta.
+- Video su rullo con singolo campione utilizzabile e stato di copertura oppure estremi dei giri completi. Video senza rullo con singolo campione che supera i controlli del passaggio.
+- Una seconda acquisizione può essere associata solo alla stessa origine, vista e lato ove applicabile. La fase e le condizioni di ripresa richiedono verifica umana. Un confronto manuale richiede convenzioni coerenti dichiarate da chi compila.
+- Il confronto usa le stesse chiavi per le due serie. Differenza = dopo meno prima arrotondata al centesimo. Le misure assenti non sono zeri. Nessuna valutazione automatica del miglioramento.
+
+Il modulo src/archive separa struttura e confronto, acquisizione, interfaccia e PDF. Il JSON versione 1 omette l’identificativo completo e include un riferimento breve. Entrambi i formati escludono dati del profilo, immagini, video e punti. I testi di sessione possono contenere dati personali volontari.
+
 ## Vincoli delle fasi future
 
 Valutare nel tempo oscillazione apparente del bacino, allineamento delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
 
 Regole verificabili per profilo. Separare misura, qualità, intervallo orientativo, interpretazione, suggerimento e limiti. Ripetere acquisizioni inaffidabili. Evitare diagnosi e attribuzioni automatiche dei fastidi. Modificare una regolazione per volta tra altezza, arretramento e inclinazione sella, manubrio, attacco e appoggio dei piedi, quindi verificare.
 
-Archivio sessioni con data, bici, misure iniziali e finali, angoli, qualità, osservazioni e interventi. Confronto ed esportazione volontaria PDF e JSON. Eventuale sincronizzazione futura solo facoltativa.
+Eventuale sincronizzazione futura solo facoltativa.

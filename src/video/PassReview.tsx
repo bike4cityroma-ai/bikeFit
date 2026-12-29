@@ -31,6 +31,6 @@ export function PassReview({samples,side,index,select,update}:Props){
  <div className="actions">{usableFrames.map(f=><button key={f.i} className={index===f.i?'':'light'}
  onClick={()=>select(f.i)}>{samples[f.i].time.toFixed(2)} s · {f.angle.toFixed(1)}°</button>)}</div></details>}
  </section>
- <Editor profile="" videoSide={side} hideAngles={!accepted} lateral data={selected.data} url={selected.image} turn={0} change={data=>update({data})}/>
+ <Editor source="Passaggio" quality={selected.time.toFixed(2)+' s · '+usableFrames.length+'/'+samples.length+' centrali. Variazione busto '+(variation*100).toFixed(1)+'%.'} profile="" videoSide={side} hideAngles={!accepted} lateral data={selected.data} url={selected.image} turn={0} change={data=>update({data})}/>
  </>
 }

@@ -1,5 +1,6 @@
+import type {Session} from './archive/session'
 export type Sheet = Record<string,string>
-export type Bike = {id:string, data:Sheet}
+export type Bike = {id:string, data:Sheet,sessions?:Session[]}
 export type Rider = Bike & {bikes:Bike[]}
 export type Field = [string,string, ('positive'|'signed'|'notes'|string[])?]
 export const types=['Urbana','Cicloturismo','Trekking','Gravel','Bici da corsa','MTB','E-bike']

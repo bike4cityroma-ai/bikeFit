@@ -1,9 +1,10 @@
+import {Capture} from '../archive/Capture'
 import {Assessment} from '../assessment/Assessment'
 import {useState} from 'react'
 import {names,links,usable,measurements,type Frame,type Marker} from './points'
 
-type Props={hideAngles?:boolean,videoSide?:number,profile:string,url:string,turn:number,data:Frame,lateral:boolean,change:(next:Frame)=>void}
-export function Editor({hideAngles,videoSide,profile,url,turn,data,lateral,change}:Props){
+type Props={source?:string,quality?:string,hideAngles?:boolean,videoSide?:number,profile:string,url:string,turn:number,data:Frame,lateral:boolean,change:(next:Frame)=>void}
+export function Editor({source,quality,hideAngles,videoSide,profile,url,turn,data,lateral,change}:Props){
  const {width:w,height:h,points}=data
  const [photoSide,setSide]=useState(()=>Number(points[1].filter(usable).length>points[0].filter(usable).length))
  const side=videoSide??photoSide
@@ -76,6 +77,11 @@ export function Editor({hideAngles,videoSide,profile,url,turn,data,lateral,chang
  <dl>{values.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value===null?'—':value.toLocaleString('it',{maximumFractionDigits:1})+'°'}</dd></div>)}</dl></div>
  :<p>Gli angoli articolari sono disponibili solo nella vista laterale.</p>}
  </section>
- {videoSide===undefined&&<Assessment key={side+JSON.stringify(points)} data={data} side={side} lateral={lateral} profile={profile}/>}
+ {videoSide!==undefined && source && !hideAngles && <Capture key={source+side} reading={{
+  source:source+' · '+(side?'destra':'sinistra'),
+  quality:[quality,count+'/8 punti utilizzabili, '+row.filter(p=>p?.manual).length+' manuali. Verifica visiva necessaria.'].filter(Boolean).join(' '),
+  angles:Object.fromEntries(values.map(([name,value])=>[name,value===null?'':value.toFixed(1)]))
+ }}/>}
+ {videoSide===undefined&&<Assessment source={source??"Foto"} angles={Object.fromEntries(values.map(([name,value])=>[name,value===null?'':value.toFixed(1)]))} key={side+JSON.stringify(points)} data={data} side={side} lateral={lateral} profile={profile}/>}
  </>
 }

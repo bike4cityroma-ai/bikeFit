@@ -99,6 +99,11 @@ with sync_playwright() as pw:
                 panel.locator('select').select_option('MTB')
                 expect(panel).to_contain_text('discesa')
                 fits()
+                click('Salva rilievo')
+                expect(page.get_by_text('Rilievo salvato nell’archivio della bici.')).to_be_visible()
+                page.get_by_label('Destinazione').select_option(index=1)
+                click('Salva rilievo')
+                expect(page.get_by_text('Rilievo salvato nell’archivio della bici.')).to_be_visible()
                 overlay.press('ArrowRight')
                 expect(panel.get_by_role('checkbox').first).not_to_be_checked()
                 expect(panel).not_to_contain_text('lieve rialzo')
@@ -173,6 +178,39 @@ with sync_playwright() as pw:
                 click('Reincludi campione')
                 expect(page.locator('.assessment')).to_have_count(0)
                 click('Rimuovi video')
+        click('Torna alla dashboard')
+        page.reload()
+        click('Apri dashboard')
+        select.select_option(value=select.locator('option', has_text='Anonimo').get_attribute('value'))
+        click('Archivio sessioni (1)')
+        click('Modifica sessione')
+        page.locator('.archive section').first.locator('input').nth(1).fill('710')
+        page.locator('.archive section').last.locator('input').nth(1).fill('705')
+        page.get_by_label('Modifiche effettuate').fill('Sella più bassa')
+        page.get_by_label('Osservazioni').fill('Verifica di prova')
+        click('Salva sessione')
+        expect(page.locator('.archive table')).to_contain_text('-5')
+        if width == 360:
+            import json
+            from subprocess import check_output
+            with page.expect_download() as job:
+                click('Scarica JSON')
+            doc = json.loads(job.value.path().read_text())
+            assert doc['before']['source'].startswith('Foto laterale')
+            assert doc['before']['angles'] == doc['after']['angles']
+            assert doc['after']['setup']['height'] == '705'
+            assert 'data:image' not in str(doc)
+            with page.expect_download(timeout=30000) as job:
+                click('Scarica PDF')
+            pdf = job.value.path()
+            assert pdf.read_bytes().startswith(b'%PDF')
+            content = check_output(['pdftotext',str(pdf),'-']).decode()
+            assert 'Sella più bassa' in content and 'Verifica di prova' in content and '705' in content
+        click('Elimina sessione')
+        click('Nuova sessione')
+        page.get_by_label('Osservazioni').fill('Scheda manuale')
+        click('Salva sessione')
+        expect(page.get_by_text('Scheda manuale')).to_be_visible()
         click('Torna alla dashboard')
         click('Modifica profilo')
         expect(field('height')).to_have_value('170')

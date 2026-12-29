@@ -1,18 +1,19 @@
+import {Capture} from '../archive/Capture'
 import {useState} from 'react'
 import {types} from '../model'
 import type {Frame} from '../pose/points'
 import {evaluate,kneeRange,profiles} from './rules'
 import './assessment.css'
 
-type Props={data:Frame,side:number,lateral:boolean,profile:string}
+type Props={source:string,angles:Record<string,string>,data:Frame,side:number,lateral:boolean,profile:string}
 const degrees=(n:number)=>n.toLocaleString('it',{maximumFractionDigits:1})+'°'
 
-export function Assessment({data,side,lateral,profile}:Props){
+export function Assessment({source,angles,data,side,lateral,profile}:Props){
  const [verified,verify]=useState(false)
  const [repeated,repeat]=useState(false)
  const [use,choose]=useState(types.includes(profile)?profile:'')
  const result=evaluate(data,side,lateral,verified)
- return <section className="assessment">
+ return <><section className="assessment">
  <small>ANALISI STATICA · ORIENTATIVA</small>
  <h2>{lateral?'Flessione del ginocchio · '+(side?'destro':'sinistro'):'Allineamento apparente delle ginocchia'}</h2>
  {result.kind==='retake'?<p role="status"><strong>Qualità insufficiente. Ripeti lo scatto.</strong> Inquadra chiaramente anca, ginocchio e caviglia {lateral?'del lato vicino':'di entrambi i lati'}. Verifica che i punti siano distinti e nella posizione corretta. Nessuna regolazione proposta.</p>:<>
@@ -52,4 +53,14 @@ export function Assessment({data,side,lateral,profile}:Props){
  </>}
  </>}
  </section>
+ {(result.kind==='lateral'||result.kind==='frontal')&&<Capture reading={{
+  source:lateral?source+' · '+(side?'destra':'sinistra'):source,
+  quality:'Controlli geometrici superati, posa confermata. Punti manuali nel controllo: '+result.manual+'. Precisione non stimata.',
+  angles:result.kind==='lateral'?angles:{
+   'Scostamento sinistro':result.deviations[0].toFixed(1),
+   'Scostamento destro':result.deviations[1].toFixed(1),
+   'Differenza assoluta':result.difference.toFixed(1)
+  }
+ }}/>}
+ </>
 }

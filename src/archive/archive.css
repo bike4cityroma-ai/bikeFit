@@ -1,0 +1,9 @@
+.archive label,.archive section,.archive .scroll{display:block;margin:16px 0}
+.archive .scroll{overflow:auto}
+.archive table{width:100%;border-collapse:collapse;text-align:right}
+.archive caption,.archive th:first-child{text-align:left}
+.archive caption{font-weight:bold;padding:10px 0}
+.archive th,.archive td{padding:10px;border-bottom:1px solid #cadece}
+.archive thead{background:#e2f5ee}
+.archive p{white-space:pre-wrap}
+@media(max-width:580px){.archive section{padding:10px}.archive table{font-size:13px}.archive td,.archive th{padding:8px 3px}}

@@ -1,3 +1,4 @@
+import {Capture} from '../archive/Capture'
 import {PassReview} from './PassReview'
 import {evaluatePass} from './pass'
 import {Trend} from './Trend'
@@ -108,6 +109,14 @@ export function Trainer({pass,rider,bike,mark,close}:Props){
  <button className="light" onClick={()=>select(start)}>Alto {sec(samples[start].time)}</button>
  <button className="light" onClick={()=>select(bottom)}>Basso {sec(samples[bottom].time)}</button>
  <button className="light" onClick={()=>select(end)}>Fine {sec(samples[end].time)}</button></div>)}
+ {result.reliable&&<Capture reading={{
+  source:'Rullo · estremi · '+(side?'destra':'sinistra'),
+  quality:result.cycles.length+' giri stimati · '+result.valid+'/'+samples.length+' campioni utilizzabili.',
+  angles:Object.fromEntries(labels.flatMap((name,i)=>{
+   const range=result.ranges[i]
+   return [[name+' min',range?.min.toFixed(1)??''],[name+' max',range?.max.toFixed(1)??'']]
+  }))
+ }}/>}
  <Trend rows={result.rows} index={index} select={select}/>
  <label>Campione {index+1} · {sec(row.time)} · {row.y===null?'Non utilizzabile':row.phase}
  <input type="range" min={0} max={samples.length-1} value={index} onChange={e=>select(Number(e.target.value))}/></label>
@@ -118,7 +127,7 @@ export function Trainer({pass,rider,bike,mark,close}:Props){
  </div>
  <p>La correzione riguarda solo il campione selezionato. I risultati si aggiornano a ogni modifica.</p>
  </section>
- <Editor profile={bike.data.type} url={selected.image} data={selected.data} videoSide={side} turn={0} lateral change={data=>update({data})}/>
+ <Editor source={row.y===null?undefined:'Rullo · campione'} quality={row.time.toFixed(2)+' s · '+row.phase+' · '+(result.reliable?'Copertura sufficiente':'Copertura insufficiente')} profile={bike.data.type} url={selected.image} data={selected.data} videoSide={side} turn={0} lateral change={data=>update({data})}/>
  </>}
  <button className="light" disabled={busy} onClick={close}>Torna alla dashboard</button>
  </div>
