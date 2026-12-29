@@ -131,3 +131,7 @@ Per il collaudo fisico verificare su Android e PC l’installazione, l’avvio d
 Usare Node 24, `npm ci`, `npm run build` e `npm test`. La build controlla i file del pacchetto, il modello locale e le impronte del service worker. Si può ripetere il controllo sulla PWA estratta con `node scripts/check-build.mjs percorso-cartella` dalla radice dei sorgenti. La suite dedicata `npm run test:beta` richiede la build aggiornata e verifica avvio con errore di archivio, controlli manuali, accessibilità e conflitti tra finestre.
 
 Le verifiche tecniche sono distinte dalla valutazione sul campo. Consultare COLLAUDO_BETA.md prima di usare la beta con persone reali.
+
+## Fase 11 · Collaudo riservato
+
+[Accesso alla beta, limiti e verifica sul dispositivo](PUBBLICAZIONE_BETA.md).

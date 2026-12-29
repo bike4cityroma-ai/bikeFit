@@ -12,5 +12,6 @@ Ogni fase richiede autorizzazione esplicita. Le funzionalità future in dashboar
 8. Archivio locale per bici, confronto prima e dopo, download PDF e JSON implementati.
 9. PWA installabile, cache delle risorse e aggiornamenti implementati. Prove Chromium e controlli automatici di accessibilità. Resta il collaudo su dispositivi fisici.
 10. Beta 1.0.0-beta.1. Revisione tecnica e collaudo sintetico. Prima di una pubblicazione generale completare le prove supervisionate descritte in COLLAUDO_BETA.md.
+11. Beta 1 pubblicata su Sites con accesso riservato. Consultare PUBBLICAZIONE_BETA.md per stato e prove sul campo.
 
 Hosting e sincronizzazione sono decisioni separate. Nessun deploy automatico.
