@@ -1,3 +1,5 @@
+import {Editor} from './pose/Editor'
+import {frame,type Frame} from './pose/points'
 import {useEffect,useRef,useState} from 'react'
 import {Camera,ImagePlus,RotateCw,Check} from 'lucide-react'
 import {riderName,bikeName,type Rider,type Bike} from './model'
@@ -8,7 +10,7 @@ const views=[
  ['Anteriore','Centra la fotocamera davanti alla ruota anteriore, in linea con il telaio. Tieni la ruota dritta, le mani simmetriche e le pedivelle orizzontali.'],
  ['Posteriore','Allinea la fotocamera dietro la ruota posteriore, al centro della sella. Tieni le pedivelle orizzontali e lascia visibili entrambi i talloni.']
 ]
-type Shot={url:string,turn:number}
+type Shot={url:string,turn:number,data?:Frame}
 type Props={rider:Rider,bike:Bike,mark:(value:boolean)=>void,close:()=>void}
 
 export function Photos({rider,bike,mark,close}:Props){
@@ -17,6 +19,8 @@ export function Photos({rider,bike,mark,close}:Props){
  const [error,setError]=useState('')
  const [loading,setLoading]=useState(false)
  const urls=useRef(new Set<string>())
+ const [running,run]=useState(false)
+ const preview=useRef<HTMLImageElement>(null)
  const camera=useRef<HTMLInputElement>(null)
  const files=useRef<HTMLInputElement>(null)
  const shot=shots[index]
@@ -40,6 +44,24 @@ export function Photos({rider,bike,mark,close}:Props){
   setShots(result)
   mark(result.some(Boolean))
   setError('')
+ }
+ async function analyze(manual=false){
+  if(!shot || !preview.current) return
+  const image=preview.current
+  const {url,turn}=shot
+  run(true)
+  setError('')
+  try{
+   await image.decode()
+   const w=image.naturalWidth,h=image.naturalHeight
+   const result=manual?frame(turn%180?h:w,turn%180?w:h):await (await import('./pose/detect')).detect(image,turn)
+   if(!urls.current.has(url)) return
+   if(typeof result==='string'){
+    setError((result==='empty'?'Nessun ciclista rilevato.':'Più persone rilevate.')+' Ripeti la foto con un solo ciclista interamente visibile.')
+   }else update({...shot,data:result})
+  }catch{
+   setError('Riconoscimento locale non disponibile. Verifica il supporto WebAssembly e WebGL del browser o inserisci i punti a mano.')
+  }finally{run(false)}
  }
  async function load(input:HTMLInputElement){
   const file=input.files?.[0]
@@ -69,7 +91,7 @@ export function Photos({rider,bike,mark,close}:Props){
  <h1>Foto statiche</h1>
  <p>Su un piano stabile, chiedi a una persona di sostenere la bici mentre sei in sella. Appoggia le mani sul manubrio. Tieni la fotocamera in piano all’altezza dell’anca, senza grandangolo.</p>
  <p><strong>Solo in memoria.</strong> Uscendo o ricaricando la pagina perderai le anteprime. Gli originali sul dispositivo restano invariati.</p>
- <fieldset disabled={loading}>
+ <fieldset disabled={loading||running}>
  <div className="views">{views.map(([name],i)=>
   <button key={name} aria-pressed={i===index} className={index===i?'':'light'}
    onClick={()=>{select(i);setError('')}}>{shots[i]?<Check aria-label="Foto presente"/>:i+1} {name}</button>)}</div>
@@ -90,13 +112,21 @@ export function Photos({rider,bike,mark,close}:Props){
  </div>
  <div>
  <div className="preview">{shot?
- <img src={shot.url} alt={'Anteprima '+views[index][0].toLowerCase()} style={{transform:'rotate('+shot.turn+'deg)'}}/>
+ <img ref={preview} src={shot.url} alt={'Anteprima '+views[index][0].toLowerCase()} style={{transform:'rotate('+shot.turn+'deg)'}}/>
  :<Camera size={56} strokeWidth={1.2}/>}</div>
  {shot&&<div className="actions">
- <button className="light" onClick={()=>update({...shot,turn:(shot.turn+90)%360})}><RotateCw/>Ruota 90°</button>
+ <button className="light" onClick={()=>update({url:shot.url,turn:(shot.turn+90)%360})}><RotateCw/>Ruota 90°</button>
  <button className="danger" onClick={()=>update(null)}>Rimuovi foto</button></div>}
  </div>
  </section>
+ {shot&&!shot.data&&<div className="actions">
+ <button onClick={()=>analyze()}>{running?'Elaborazione locale…':'Rileva punti'}</button>
+ <button className="light" onClick={()=>analyze(true)}>Inserisci punti a mano</button></div>}
+ {shot?.data&&<>
+ <Editor key={shot.url} data={shot.data} url={shot.url} turn={shot.turn} lateral={index===0}
+ change={data=>update({...shot,data})}/>
+ <button className="light" onClick={()=>update({url:shot.url,turn:shot.turn})}>Azzera punti</button>
+ <p>Ruotando o sostituendo la foto perderai i punti di questa vista.</p></>}
  <div className="actions">
  {shot&&count<3&&<button onClick={()=>{select(shots.indexOf(null));setError('')}}>Prossima vista</button>}
  <button className="light" onClick={close}>Torna alla dashboard</button>

@@ -11,3 +11,9 @@
  .views button{font-size:13px;flex-direction:column;flex-wrap:nowrap;padding:9px 0;gap:5px}
 }
 .capture>div{min-width:0}.preview{grid-template:100% / 100%}.preview img{min-height:0;min-width:0}
+.editor{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;margin:18px 0}
+.editor>div{min-width:0}
+.editor label{display:block;margin-top:12px}
+.skeleton{width:100%;max-height:75vh;cursor:crosshair;align-self:center;background:#103c40}
+.editor dl div{display:flex;justify-content:space-between;gap:8px}
+@media(max-width:740px){.editor{grid-template-columns:100%}}

@@ -18,6 +18,8 @@ with sync_playwright() as pw:
         page.on('request', lambda r: None if r.url.startswith((url+'/', 'blob:'+url+'/')) else errors.append(r.url))
         page.on('dialog', lambda d: d.accept())
         page.goto(url)
+        if width == 1366:
+            picture = page.locator(".hero>svg").screenshot()
 
         def fits():
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -65,6 +67,25 @@ with sync_playwright() as pw:
         for source in [camera, gallery, gallery]:
             source.set_input_files('public/icon-192.png')
             expect(photo).to_be_visible()
+            if source == camera:
+                if width == 1366:
+                    gallery.set_input_files(dict(name="ciclista.png", mimeType="image/png", buffer=picture))
+                    click("Rileva punti")
+                    expect(page.locator(".editor dd").first).to_contain_text("°", timeout=30000)
+                    click("Azzera punti")
+                if width == 360:
+                    click('Rileva punti')
+                    expect(page.get_by_role('alert')).to_contain_text('Nessun ciclista', timeout=30000)
+                click('Inserisci punti a mano')
+                overlay = page.locator('.skeleton')
+                for i, position in [(3,(40,40)), (4,(100,40)), (5,(100,100))]:
+                    page.get_by_label('Punto articolare').select_option(str(i))
+                    overlay.click(position=dict(x=position[0], y=position[1]))
+                expect(overlay.locator('line')).to_have_count(2)
+                expect(page.locator('.editor dd').first).to_have_text('90°')
+                overlay.press('Shift+ArrowRight')
+                expect(page.locator('.editor dd').first).not_to_have_text('90°')
+                fits()
             if page.get_by_text('Prossima vista').count():
                 click('Prossima vista')
         expect(page.get_by_text('3 di 3 foto presenti')).to_be_visible()

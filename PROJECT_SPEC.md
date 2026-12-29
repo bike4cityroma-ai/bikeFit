@@ -34,9 +34,17 @@ In estensione rettilinea la flessione è 0°. Un angolo interno di 150° equival
 
 Punti mancanti, coordinate non finite o segmenti di lunghezza nulla rendono indisponibili le sole misure coinvolte (null). Zero è una misura valida. I calcoli non valutano affidabilità, prospettiva o movimenti fuori piano. Un segmento molto corto può generare un valore numerico instabile. Nessuna distanza fisica viene stimata.
 
+## Fase 4 · Punti e qualità del riconoscimento
+
+Il modulo src/pose separa rilevamento, mappatura e interfaccia SVG. Esegue MediaPipe in modalità IMAGE su canvas orientato con lato massimo di 1600 pixel. Richiede esattamente una posa fra un massimo di due. Le coordinate normalizzate tornano in pixel sulla foto orientata a risoluzione originale.
+
+Indici sinistra/destra anatomica per spalla 11/12, gomito 13/14, polso 15/16, anca 23/24, ginocchio 25/26, caviglia 27/28, tallone 29/30, avampiede 31/32. Il selettore privilegia inizialmente il lato con più punti utilizzabili. Verificare sempre questa scelta.
+
+Punti fuori foto o assenti sono esclusi. La soglia di visibilità 0,65 in points.ts è una scelta tecnica provvisoria, priva di validazione clinica. Un valore inferiore esclude il punto dai calcoli. La correzione manuale lo rende utilizzabile con provenienza distinta. La visibilità non garantisce posizione corretta. Luce, sfocatura, prospettiva e lato anatomico richiedono verifica umana. Le viste frontale e posteriore mostrano solo i punti e i segmenti. L’integrazione non modifica IndexedDB.
+
 ## Vincoli delle fasi future
 
-Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico. Elaborazione locale MediaPipe e sovrapposizione correggibile di spalle, gomiti, polsi, anche, ginocchia, caviglie, talloni e avampiedi.
+Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico.
 
 Valutare oscillazione apparente del bacino, allineamento apparente delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
 

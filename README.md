@@ -40,3 +40,18 @@ Il test browser usa icone sintetiche per entrambi gli ingressi, controlla le tre
 Il modulo TypeScript `src/geometry/angles.ts` lavora su coordinate fornite dal chiamante. La schermata foto rimane una guida all’acquisizione. Per le convenzioni e i limiti vedere la sezione Fase 3 di PROJECT_SPEC.md.
 
 Eseguire `npm run test:geometry` con Node 24 per i soli test matematici, senza browser. Dopo `npm run build`, il comando `npm test` esegue sia la geometria sia le verifiche Chromium.
+
+## Fase 4 · Riconoscimento locale
+
+In **Foto statiche** orientare la foto prima di premere **Rileva punti**. Inquadrare un solo ciclista e mantenere il sostegno della bici fuori dall’inquadratura. Attendere il caricamento del modello. Se il browser non supporta l’esecuzione locale, usare **Inserisci punti a mano**.
+
+1. Verificare il lato anatomico, specialmente nelle immagini specchiate. Nella laterale selezionare il lato vicino alla fotocamera.
+2. Scegliere il punto dal menu e toccare la sua posizione sull’immagine. In alternativa portare il fuoco sulla foto e usare le frecce (un pixel, dieci con Maiusc). Un punto assente parte dal centro.
+3. Controllare i segmenti. Correggere solo riferimenti chiaramente visibili. Se incerti, ripetere lo scatto. La vista laterale aggiorna gli angoli a ogni modifica.
+4. **Azzera punti** consente di ripartire. Rotazione e sostituzione eliminano i punti della singola foto. Foto e punti restano temporanei.
+
+La prima analisi richiede circa 20 MB di risorse locali prima della compressione. Il modello lavora sulla CPU e può bloccare brevemente l’interfaccia. La libreria e il runtime WebAssembly provengono dal pacchetto npm @mediapipe/tasks-vision 1.5.0 (Apache 2.0, testo in public/mediapipe-license.txt). Vite prepara i file nella build. Il [modello ufficiale Pose Landmarker Lite float16 v1](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task) è incluso in public/pose.task, SHA-256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a.
+
+Mantenere la Content Security Policy in index.html. La libreria può tentare di inviare telemetria a Google. Il browser blocca le connessioni esterne e può segnalarlo in console. Nessuna foto è inviata per ottenere il risultato. Il test di rete controlla le richieste effettive. TypeScript mantiene strict sui sorgenti e usa skipLibCheck per la sovrapposizione delle dichiarazioni WebGPU di DOM e MediaPipe.
+
+Dopo la build, npm test include le prove geometriche, la mappatura dei punti e Chromium con un’icona senza soggetto e il disegno della homepage. Queste prove non validano la precisione biomeccanica.
