@@ -4,7 +4,7 @@ Ogni fase richiede autorizzazione esplicita. Le funzionalità future in dashboar
 
 1. Base locale. Home, dashboard, profili, biciclette multiple, IndexedDB, manifest e icone. Verificare persistenza, isolamento, cancellazione e layout.
 2. Acquisizione statica guidata implementata. Anteprima, rotazione e rimozione locale delle tre viste. Da provare la fotocamera su dispositivi fisici.
-3. Geometria 2D. Fissare convenzioni e testare angoli noti e casi degeneri.
+3. Geometria 2D implementata e testata su coordinate sintetiche. Convenzioni in PROJECT_SPEC.md. Integrazione con i punti delle foto nelle fasi successive.
 4. MediaPipe locale. Verificare punti, segmenti, correzioni manuali e qualità delle foto.
 5. Analisi statica e regole documentate per profilo. Verificare limiti, richieste di ripetizione e regolazioni progressive.
 6. Video su rullo. Verificare fasi della pedalata e angoli nel tempo.

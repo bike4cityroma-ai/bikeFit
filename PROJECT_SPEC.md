@@ -16,11 +16,29 @@ Home e dashboard in italiano, moduli responsive e profili indipendenti. Database
 
 Acquisizione guidata dalla scheda della bici per le tre viste statiche. Photos.tsx usa URL locali temporanei e revoca i riferimenti alla sostituzione, rimozione e uscita. Orientamento da metadati tramite browser e rotazione manuale della sola anteprima. Nessuna modifica allo schema IndexedDB. Nessun caricamento, archivio fotografico o analisi automatica.
 
+## Fase 3 · Angoli in proiezione laterale
+
+Usare punti dello stesso lato e dello stesso fotogramma, con immagine orientata e orizzonte in piano. In pixel, x cresce verso destra e y verso il basso. Se x e y sono frazioni delle dimensioni dell’immagine, moltiplicarle rispettivamente per larghezza e altezza prima del calcolo. Scale diverse sui due assi falsano gli angoli.
+
+Per A–B–C il vertice è B. Dati u = A − B e v = C − B, l’angolo interno in gradi è atan2(|uₓvᵧ − uᵧvₓ|, uₓvₓ + uᵧvᵧ) × 180/π. La scala di ogni vettore viene ridotta dividendo per la massima componente in valore assoluto. Il risultato è compreso fra 0° e 180°.
+
+| Misura | Riferimenti | Convenzione |
+|---|---|---|
+| Ginocchio | Anca–ginocchio–caviglia | Interno e flessione = 180° − interno |
+| Gomito | Spalla–gomito–polso | Interno e flessione = 180° − interno |
+| Anca | Spalla–anca–ginocchio | Angolo interno fra busto e coscia |
+| Busto | Anca verso spalla | atan2(Δy assoluto, Δx assoluto) in gradi, da 0° orizzontale a 90° verticale |
+| Caviglia | Caviglia verso ginocchio e tallone verso avampiede | Angolo fra le due direzioni, 90° se perpendicolari. Non misura la dorsiflessione clinica |
+
+In estensione rettilinea la flessione è 0°. Un angolo interno di 150° equivale a 30° di flessione. I risultati sono privi di segno e non distinguono l’iperestensione. Lo specchio orizzontale conserva i valori.
+
+Punti mancanti, coordinate non finite o segmenti di lunghezza nulla rendono indisponibili le sole misure coinvolte (null). Zero è una misura valida. I calcoli non valutano affidabilità, prospettiva o movimenti fuori piano. Un segmento molto corto può generare un valore numerico instabile. Nessuna distanza fisica viene stimata.
+
 ## Vincoli delle fasi future
 
 Video su rullo con fasi di pedalata e passaggi in piano senza traffico con scelta dei fotogrammi e controllo prospettico. Elaborazione locale MediaPipe e sovrapposizione correggibile di spalle, gomiti, polsi, anche, ginocchia, caviglie, talloni e avampiedi.
 
-Documentare e testare angoli di anca, caviglia e busto sull’orizzontale, distinguendo gli angoli interni dalla flessione di ginocchio e gomito. Valutare oscillazione apparente del bacino, allineamento apparente delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
+Valutare oscillazione apparente del bacino, allineamento apparente delle ginocchia e asimmetrie. Niente millimetri da immagini senza calibrazione attendibile.
 
 Regole verificabili per profilo. Separare misura, qualità, intervallo orientativo, interpretazione, suggerimento e limiti. Ripetere acquisizioni inaffidabili. Evitare diagnosi e attribuzioni automatiche dei fastidi. Modificare una regolazione per volta tra altezza, arretramento e inclinazione sella, manubrio, attacco e appoggio dei piedi, quindi verificare.
 

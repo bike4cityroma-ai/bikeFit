@@ -34,3 +34,9 @@ Controllare visivamente ogni anteprima, ruotarla a passi di 90° o ripetere lo s
 Le anteprime e le rotazioni sono temporanee. La navigazione interna chiede conferma prima di rimuoverle. Ricaricamento e chiusura della pagina possono cancellarle senza preavviso. La rimozione non modifica gli originali, che il dispositivo potrebbe conservare in galleria. Le schede IndexedDB restano indipendenti.
 
 Il test browser usa icone sintetiche per entrambi gli ingressi, controlla le tre viste, la rotazione, la sostituzione anche con file illeggibile e la rimozione. Il comportamento della fotocamera fisica dipende dal dispositivo e richiede una prova reale.
+
+## Fase 3 · Geometria 2D
+
+Il modulo TypeScript `src/geometry/angles.ts` lavora su coordinate fornite dal chiamante. La schermata foto rimane una guida all’acquisizione. Per le convenzioni e i limiti vedere la sezione Fase 3 di PROJECT_SPEC.md.
+
+Eseguire `npm run test:geometry` con Node 24 per i soli test matematici, senza browser. Dopo `npm run build`, il comando `npm test` esegue sia la geometria sia le verifiche Chromium.

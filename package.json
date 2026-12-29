@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "python test/browser.py",
+    "test": "npm run test:geometry && python test/browser.py",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:geometry": "node --test test/angles.test.ts"
   },
   "keywords": [],
   "author": "",
