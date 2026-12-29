@@ -120,3 +120,9 @@ La versione è indicata nella home e nel piè di pagina. Nessuna modifica al for
 Se nel modulo manuale sono presenti sia l’angolo interno sia la flessione del ginocchio o del gomito, la somma deve essere 180° con tolleranza 0,1° per arrotondamento. Si può inserire una sola lettura. Il busto è compreso fra 0° e 90°. Un indice di visibilità non finito o esterno a [0,1] viene trattato come zero. Questi controlli sono matematici e non stabiliscono l’attendibilità anatomica.
 
 Il controllo di build verifica elenco delle risorse statiche, integrità del modello Lite, corrispondenza delle impronte della cache e presenza della politica locale di connessione. I pacchetti non includono i profili o i file multimediali usati nei test.
+
+## Beta 2
+
+Per le foto la scelta iniziale del lato privilegia la presenza di anca, ginocchio e caviglia utilizzabili, poi il numero di punti utilizzabili e infine la somma delle loro visibilità. A parità prevale il lato sinistro. Il lato vicino alla fotocamera deve sempre essere controllato dall’utente. Il video mantiene la scelta manuale. Un tocco sui comandi di precisione sposta il punto di un pixel dell’immagine di lavoro senza conversione in millimetri.
+
+Nel video su rullo si ignorano le inversioni locali che non raggiungono l’escursione minima dell’8% dell’altezza dell’immagine. Durante la ricerca di un giro più breve di 31 campioni si conserva il punto alto più pronunciato prima della discesa effettiva. Restano i vincoli di durata, continuità, visibilità e copertura. Un campione escluso interrompe sempre la ricerca.

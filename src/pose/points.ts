@@ -20,3 +20,12 @@ export function measurements(points:(Marker|null)[]) {
   points.forEach((p,i)=>{if(usable(p)) pose[keys[i]]=p})
   return sideAngles(pose)
 }
+
+// Prima la geometria del ginocchio, poi copertura e visibilità.
+export function preferredSide({points}:Frame){
+ const score=(row:(Marker|null)[])=>{
+  const valid=row.filter(usable)
+  return (row.slice(3,6).every(usable)?10:0)+valid.length+valid.reduce((sum,p)=>sum+(p?.visibility??0),0)/10
+ }
+ return Number(score(points[1])>score(points[0]))
+}

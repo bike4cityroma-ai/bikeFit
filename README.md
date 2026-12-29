@@ -1,6 +1,6 @@
 # Bike4City BikeFit
 
-**Versione 1.0.0-beta.1** · [Avvio e protocollo di collaudo](COLLAUDO_BETA.md)
+**Versione 1.0.0-beta.2** · [Avvio e protocollo di collaudo](COLLAUDO_BETA.md) · [Prove con immagini reali](COLLAUDO_BETA_2.md)
 
 Applicazione gratuita per APS BIKE4CiTY ETS e la ciclofficina sociale InControPedale. Raccoglie misure e permette di esaminare la postura in foto o video. Le valutazioni sono orientative e non sostituiscono un professionista.
 

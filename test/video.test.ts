@@ -49,3 +49,10 @@ test('Copertura insufficiente e frequenza fuori dai limiti',()=>{
  assert.ok(analyze(data,0).ranges.every(v=>!v))
  assert.equal(analyze(pedal(6),0).cycles.length,0)
 })
+
+test('Una piccola inversione in discesa non interrompe la pedalata',()=>{
+ const data=pedal()
+ for(const i of [4,19]) data[i].data.points[0][5]!.y=data[i-1].data.points[0][5]!.y-1
+ const result=analyze(data,0)
+ assert.deepEqual(result.cycles.map(c=>[c.start,c.end]),[[1,16],[16,31]])
+})

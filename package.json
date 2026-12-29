@@ -1,6 +1,6 @@
 {
   "name": "bike4city-bikefit",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "description": "",
   "scripts": {
     "test": "npm run test:geometry && node --test test/pose.test.ts test/assessment.test.ts test/video.test.ts test/pass.test.ts test/archive.test.ts && python test/browser.py && npm run test:pwa && npm run test:beta",

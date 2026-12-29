@@ -1,6 +1,10 @@
-# Bike4City BikeFit · Beta 1 riservata
+# Bike4City BikeFit · Beta riservata
 
 [Apri la beta su Sites](https://bike4city-bikefit.livio-lanni.chatgpt.site)
+
+Beta 2 · tag v1.0.0-beta.2 · build 61d9552586d156520eb4. Aggiornamento sullo stesso indirizzo riservato. Nessuna migrazione di IndexedDB.
+
+## Storico della prima pubblicazione
 
 Versione 1.0.0-beta.1, sorgenti locali al tag v1.0.0-beta.1, commit c565d61. Build 1e34161b521a5671f528. Il sito dedicato ospita solo la build statica. Firebase non è stato modificato. La pubblicazione Sites è distinta dal repository GitHub.
 

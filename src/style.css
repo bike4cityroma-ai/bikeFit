@@ -55,3 +55,9 @@ dd{font-weight:750;margin:2px 0}
  nav b{display:none}
  nav svg{width:26px;margin-right:4px}
 }
+.guide{background:#e5f6ef;color:#103c40;padding:1rem;border-radius:1rem;margin-bottom:1rem}
+.guide li{margin-block:.65rem}
+.modes{display:grid;gap:.55rem;margin-block:1rem}
+.nudges{display:flex;flex-wrap:wrap;gap:.4rem}
+.nudges b{width:100%}
+.nudges button{min-width:44px;min-height:44px;padding:.4rem;font-size:1.3rem}

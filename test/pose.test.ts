@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {frame,measurements,usable} from '../src/pose/points.ts'
+import {frame,preferredSide,measurements,usable} from '../src/pose/points.ts'
 
 test('Indici MediaPipe sinistri e destri in pixel su foto rettangolare',()=>{
  const points=Array.from({length:33},(_,i)=>({x:i/40,y:0.5,visibility:1}))
@@ -30,4 +30,16 @@ test('Una visibilità non valida viene esclusa dal calcolo',()=>{
   assert.equal(marker?.visibility,0)
   assert.equal(usable(marker),false)
  }
+})
+
+test('Lato iniziale per ginocchio completo, copertura e visibilità',()=>{
+ const f=frame(200,100,Array.from({length:33},()=>({x:.5,y:.5,visibility:.8})))
+ assert.equal(preferredSide(f),0)
+ f.points[1][3]!.visibility=.9
+ assert.equal(preferredSide(f),1)
+ f.points[1][0]=null
+ assert.equal(preferredSide(f),0)
+ f.points[0][4]=null
+ f.points[1][1]=null
+ assert.equal(preferredSide(f),1)
 })

@@ -13,5 +13,6 @@ Ogni fase richiede autorizzazione esplicita. Le funzionalità future in dashboar
 9. PWA installabile, cache delle risorse e aggiornamenti implementati. Prove Chromium e controlli automatici di accessibilità. Resta il collaudo su dispositivi fisici.
 10. Beta 1.0.0-beta.1. Revisione tecnica e collaudo sintetico. Prima di una pubblicazione generale completare le prove supervisionate descritte in COLLAUDO_BETA.md.
 11. Beta 1 pubblicata su Sites con accesso riservato. Consultare PUBBLICAZIONE_BETA.md per stato e prove sul campo.
+12. Beta 2. Guida alla scelta della ripresa, correzioni fini su schermo tattile, selezione del lato iniziale, PDF e collaudo offline con esempi reali. Vedi COLLAUDO_BETA_2.md.
 
 Hosting e sincronizzazione sono decisioni separate. Nessun deploy automatico.

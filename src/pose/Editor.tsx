@@ -1,12 +1,12 @@
 import {Capture} from '../archive/Capture'
 import {Assessment} from '../assessment/Assessment'
 import {useState} from 'react'
-import {names,links,usable,measurements,type Frame,type Marker} from './points'
+import {names,links,preferredSide,usable,measurements,type Frame,type Marker} from './points'
 
 type Props={source?:string,quality?:string,hideAngles?:boolean,videoSide?:number,profile:string,url:string,turn:number,data:Frame,lateral:boolean,change:(next:Frame)=>void}
 export function Editor({source,quality,hideAngles,videoSide,profile,url,turn,data,lateral,change}:Props){
  const {width:w,height:h,points}=data
- const [photoSide,setSide]=useState(()=>Number(points[1].filter(usable).length>points[0].filter(usable).length))
+ const [photoSide,setSide]=useState(()=>preferredSide(data))
  const side=videoSide??photoSide
  const [joint,setJoint]=useState(0)
  const row=points[side]
@@ -68,6 +68,11 @@ export function Editor({source,quality,hideAngles,videoSide,profile,url,turn,dat
  {selected&&<circle cx={selected.x} cy={selected.y} r={radius*1.6} stroke="white" fill="none" strokeWidth={radius/3}/>}
  </svg>
  <div>
+ {selected&&<div className="nudges" role="group" aria-label="Correzione fine">
+ <b>{names[joint]} · 1 pixel</b>
+ {([['←','sinistra',-1,0],['↑','alto',0,-1],['↓','basso',0,1],['→','destra',1,0]] as const).map(([icon,label,dx,dy])=>
+ <button key={icon} className="light" aria-label={'Sposta verso '+label} onClick={()=>move(selected.x+dx,selected.y+dy)}>{icon}</button>)}
+ </div>}
  <p role="status">{count}/8 punti utilizzabili sul lato scelto. {row.filter(p=>p?.manual).length} manuali.</p>
  <p>Verde indica visibilità stimata ≥ 65%, arancio un punto escluso, blu una correzione manuale. La visibilità non misura la precisione. Se il corpo è coperto, sfocato o in prospettiva, ripeti lo scatto.</p>
  {count<8&&<strong>Riacquisisci la foto se i punti mancanti o incerti non sono distinguibili.</strong>}

@@ -24,6 +24,12 @@ export function analyze(samples:Sample[],side:number){
   if(prev===null||y===null||next===null){top=bottom=-1;continue}
   if(y>prev && y>=next && top>=0 && (bottom<0||y>rows[bottom].y!)) bottom=i
   if(y<prev && y<=next){
+   // Un piccolo rimbalzo della stima non conclude la pedalata.
+   if(top>=0 && i-top<=30){
+    if(bottom<0 || rows[bottom].y!-rows[top].y!<.08){
+     if(y>=rows[top].y!) continue
+    }else if(rows[bottom].y!-y<.08) continue
+   }
    if(top>=0 && bottom-top>=3 && i-bottom>=3 && i-top>=8 && i-top<=30 &&
       rows[bottom].y!-Math.max(rows[top].y!,y)>=.08 &&
       Math.abs(rows[top].y!-y)<=.08){
