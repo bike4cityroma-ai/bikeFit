@@ -1,0 +1,77 @@
+import {useEffect,useState} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Bike as Logo} from 'lucide-react'
+import {Home} from './Home'
+import {Dashboard} from './Dashboard'
+import {SheetForm} from './SheetForm'
+import {profiles,save} from './storage'
+import {bikeName,riderName,type Rider,type Bike,type Sheet} from './model'
+import '@fontsource-variable/manrope'
+import './style.css'
+
+type Page='home'|'dash'|'new'|'edit'|'bike'
+const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+
+function App(){
+ const [page,setPage]=useState<Page>('home')
+ const [rows,setRows]=useState<Rider[]>([])
+ const [selected,choose]=useState('')
+ const [bike,setBike]=useState<Bike>()
+ const [error,fail]=useState('')
+ const [busy,wait]=useState(true)
+ const current=rows.find(r=>r.id===selected)??rows[0]
+
+ useEffect(()=>{
+  profiles().then(data=>{setRows(data); wait(false)})
+   .catch(()=>fail('Archivio non disponibile. Consenti IndexedDB nel browser e ricarica.'))
+ },[])
+
+ function go(next:Page,item?:Bike){
+  setBike(item)
+  setPage(next)
+  window.scrollTo(0,0)
+ }
+ async function write(request:Promise<Rider[]>,active=selected){
+  wait(true)
+  try{
+   setRows(await request)
+   choose(active)
+   fail('')
+   go('dash')
+  }catch{
+   fail('Operazione non riuscita. Verifica lo spazio disponibile e le modifiche in altre schede. Ricaricando perderai i dati non salvati.')
+   window.scrollTo(0,0)
+  }finally{wait(false)}
+ }
+ function commit(data:Sheet){
+  if(page==='new'){
+   const rider={id:id(),data,bikes:[]}
+   return write(save(undefined,rider),rider.id)
+  }
+  if(page==='edit') return write(save(current,{...current,data}))
+  const bikes=bike?current.bikes.map(b=>b.id===bike.id?{...b,data}:b):[...current.bikes,{id:id(),data}]
+  return write(save(current,{...current,bikes}))
+ }
+ function remove(item?:Bike){
+  if(item){
+   if(confirm('Eliminare '+bikeName(item)+'?')) write(save(current,{...current,bikes:current.bikes.filter(b=>b.id!==item.id)}))
+  }else if(confirm('Eliminare '+riderName(current)+' e tutte le sue biciclette?')) write(save(current),'')
+ }
+ return <>
+ <header><nav>
+ <button disabled={busy} onClick={()=>go('home')}><Logo/>BIKE<span>4</span>CITY <b>BikeFit</b></button>
+ <button disabled={busy} aria-current={page==='home'?'page':undefined} onClick={()=>go('home')}>Home</button>
+ <button disabled={busy} aria-current={page==='dash'?'page':undefined} onClick={()=>go('dash')}>Dashboard</button>
+ </nav></header>
+ <main>
+ {error&&<p role="alert">{error}</p>}
+ {page==='home'?(!busy&&<Home existing={!!current} start={()=>go(current?'dash':'new')}/>)
+ :page==='dash'?<fieldset disabled={busy}><Dashboard riders={rows} current={current} choose={choose} edit={go} remove={remove}
+ clear={()=>{if(confirm('Cancellare definitivamente tutti i ciclisti e tutte le bici in questo browser?')) write(profiles((store,refresh)=>{store.clear();refresh()}),'')}}/></fieldset>
+ :<SheetForm bike={page==='bike'} initial={page==='edit'?current.data:bike?.data} commit={commit} cancel={()=>go('dash')} busy={busy}/>}
+ </main>
+ <footer>APS BIKE4CiTY ETS · InControPedale
+ <p>Strumento orientativo. Non è un dispositivo medico e non sostituisce una valutazione biomeccanica professionale.</p></footer>
+ </>
+}
+createRoot(document.getElementById('root')!).render(<App/>)
